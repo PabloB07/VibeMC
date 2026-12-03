@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "name": "Sky Wars",
+  "description": "Minijuego de sky wars generado por VibeMC",
+  "version": "1.4.2",
+  "group": "dev.vibemc.example",
+  "artifact": "sky-wars",
+  "package": "dev.vibemc.example.skywars",
+  "platform": "paper",
+  "minecraft_version": "1.21.11",
+  "architecture": "single_module",
+  "components": {
+    "main_class": true,
+    "command_system": true,
+    "event_system": true,
+    "listener_manager": true,
+    "config_manager": true,
+    "message_manager": true,
+    "logger": true,
+    "update_checker": true
+  },
+  "libraries": ["mini_message", "adventure"],
+  "database": { "driver": "none" },
+  "utils": {},
+  "build": {},
+  "authors": ["VibeMC"]
+}

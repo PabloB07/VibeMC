@@ -1,0 +1,28 @@
+Third-party platform marks
+
+These marks are included only to identify supported server platforms. VibeMC is
+not affiliated with or endorsed by these projects. Rights and trademarks remain
+with their respective owners.
+
+Paper
+Source: https://papermc.io/favicon.ico
+
+Folia
+Source: https://github.com/PaperMC/Folia/blob/ver/26.3.x/folia-server/src/main/resources/folia-logo.png
+Repository license: GNU GPL v3.0
+
+Purpur
+Source: https://purpurmc.org/images/purpur.svg
+
+Pufferfish
+Source: https://avatars.githubusercontent.com/u/87461856?v=4
+Project: https://github.com/pufferfish-gg/Pufferfish
+Repository license: GNU GPL v3.0
+
+Leaf
+Source: https://www.leafmc.one/logo.png
+The Leaf website identifies its content as CC BY-NC-SA 4.0. Check the current
+license terms before commercial redistribution.
+
+Spigot
+Source: https://www.spigotmc.org/favicon.ico

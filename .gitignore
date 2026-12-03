@@ -1,0 +1,19 @@
+# Generated build output and dependency directories
+/apps/desktop/node_modules/
+/apps/desktop/dist/
+/apps/desktop/release/
+/engine/rust/target/
+/apps/api/target/
+
+# Local environment and temporary files
+**/.env
+**/.env.*
+!**/.env.example
+*.log
+**/.tmp-*
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

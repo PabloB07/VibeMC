@@ -1,0 +1,14 @@
+[package]
+name = "vibemc-template"
+description = "Motor de plantillas de VibeMC: render Handlebars + condiciones declarativas sobre el contexto del proyecto"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+handlebars.workspace = true

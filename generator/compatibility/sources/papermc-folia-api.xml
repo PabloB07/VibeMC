@@ -1,0 +1,6 @@
+{
+  "errors" : [ {
+    "status" : 404,
+    "message" : "Maven metadata not found for 'io/papermc/folia/folia-api/maven-metadata.xml'.; Path: 'universe:io/papermc/folia/folia-api/maven-metadata.xml'"
+  } ]
+}

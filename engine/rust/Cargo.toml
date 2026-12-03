@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/vibemc-config",
+  "crates/vibemc-compat",
+  "crates/vibemc-template",
+  "crates/vibemc-generator",
+  "crates/vibemc-ipc",
+  "crates/vibemc-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+repository = "https://github.com/vibemc/vibemc"
+
+[workspace.dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0.21"
+handlebars = "6.4.4"
+tempfile = "3.27.0"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+# Mantener símbolos y checks rápidos en perfil dev para el loop del generador.
+[profile.dev]
+debug = "line-tables-only"

@@ -1,0 +1,110 @@
+{
+  "name": "vibemc-desktop",
+  "description": "Configurador visual local para generar plugins de Minecraft con VibeMC.",
+  "author": "VibeMC",
+  "desktopName": "vibemc",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k -s first \"npm:dev:web\" \"npm:electron\"",
+    "dev:web": "vite --host 127.0.0.1",
+    "electron": "wait-on http://127.0.0.1:5173 && electron .",
+    "build:engine": "cargo build --manifest-path ../../engine/rust/Cargo.toml --release -p vibemc",
+    "build:engine:windows": "rustup target add x86_64-pc-windows-gnu && cargo build --manifest-path ../../engine/rust/Cargo.toml --release --target x86_64-pc-windows-gnu -p vibemc",
+    "build": "vite build",
+    "lint": "oxlint src electron",
+    "test": "node --test src/lib/projectConfig.test.js electron/toolchain-env.test.cjs",
+    "test:engine-contract": "node scripts/check-engine-config.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "package:linux": "npm run build:engine && npm run build && electron-builder --linux AppImage",
+    "package:windows": "npm run build:engine:windows && npm run build && electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "@hookform/resolvers": "^7.0.10",
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10.7.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.86.0",
+    "oxlint": "^1.94.0",
+    "postcss": "^8.5.34",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.4.0",
+    "wait-on": "^9.5.1",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "overrides": {
+    "@electron/universal": {
+      "minimatch": "^11.0.10",
+      "dir-compare": {
+        "minimatch": "^3.1.5"
+      }
+    },
+    "app-builder-lib": {
+      "minimatch": "^11.0.10",
+      "@electron/asar": {
+        "minimatch": "^3.1.5"
+      },
+      "glob": {
+        "minimatch": "^3.1.5"
+      },
+      "jake": {
+        "filelist": {
+          "minimatch": "^5.1.9"
+        }
+      }
+    },
+    "tar": "^8.1.0"
+  },
+  "build": {
+    "appId": "dev.vibemc.desktop",
+    "productName": "VibeMC",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "extraResources": [
+        {
+          "from": "../../engine/rust/target/release/vibemc",
+          "to": "engine/vibemc"
+        }
+      ],
+      "category": "Development",
+      "syncDesktopName": true
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signExecutable": false,
+      "extraResources": [
+        {
+          "from": "../../engine/rust/target/x86_64-pc-windows-gnu/release/vibemc.exe",
+          "to": "engine/vibemc.exe"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "include": "build/installer.nsh"
+    }
+  }
+}

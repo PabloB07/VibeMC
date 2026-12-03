@@ -1,0 +1,47 @@
+<html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Reposilite - 404 Not Found</title>
+    </head>
+    <style>
+      body {
+        height: calc(100vh - 170px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+    
+      .error-view {
+        text-align: center;
+        width: 100vh;
+        height: 100px;
+      }
+    
+      .spooky p {
+        margin-top: 0;
+        margin-bottom: 0;
+        font-size: 1.2rem;
+        font-weight: lighter;
+      }
+      
+      a:link, a:visited {
+        color: rebeccapurple;
+      }
+    </style>
+    <body>
+      <div class='error-view'>
+        <h1 style="font-size: 1.5rem">
+          <span style="color: gray;">404︱</span>Resource not found
+        </h1>
+        <p><i>File not found</i></p>
+        <p>Looking for a dashboard?</p>
+        <div class="spooky">
+          <p>{\__/}</p>
+          <p>(●ᴗ●)</p>
+          <p>( >🥕</p>
+        </div>
+        <p>Visit <a href="/#/releases/io/papermc/paper/paper-api/maven-metadata.xml" style="color: rebeccapurple; text-decoration: none;">/#/releases/io/papermc/paper/paper-api/maven-metadata.xml</a></p>
+      </div>
+    <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63e53a939885b6b',t:'MTc5NjI1NjQwMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63e53a939885b6b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

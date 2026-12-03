@@ -1,0 +1,16 @@
+[package]
+name = "vibemc-config"
+description = "Modelo de configuración de proyectos VibeMC y validación declarativa (single source of truth del configurador)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>cn.dreeam.leaf</groupId>
+  <artifactId>leaf-api</artifactId>
+  <versioning>
+    <latest>26.3.local-SNAPSHOT</latest>
+    <release>26.2.build.683-alpha</release>
+    <versions>
+      <version>1.21-R0.1-SNAPSHOT</version>
+      <version>1.21.5-R0.1-SNAPSHOT</version>
+      <version>1.21.1-R0.1-SNAPSHOT</version>
+      <version>1.21.6-R0.1-SNAPSHOT</version>
+      <version>1.21.7-R0.1-SNAPSHOT</version>
+      <version>1.21.4-R0.1-SNAPSHOT</version>
+      <version>1.21.8-R0.1-SNAPSHOT</version>
+      <version>1.21.11-R0.1-SNAPSHOT</version>
+      <version>26.1.2.build.659-alpha</version>
+      <version>26.1.2.build.660-alpha</version>
+      <version>26.2.build.662-alpha</version>
+      <version>26.2.build.663-alpha</version>
+      <version>26.2.build.664-alpha</version>
+      <version>26.2.build.666-alpha</version>
+      <version>26.2.build.667-alpha</version>
+      <version>26.2.build.668-alpha</version>
+      <version>26.2.build.669-alpha</version>
+      <version>26.2.build.672-alpha</version>
+      <version>26.2.build.673-alpha</version>
+      <version>26.2.build.674-alpha</version>
+      <version>26.2.build.675-alpha</version>
+      <version>26.2.build.676-alpha</version>
+      <version>26.2.build.677-alpha</version>
+      <version>26.2.build.678-alpha</version>
+      <version>26.2.build.679-alpha</version>
+      <version>26.2.build.680-alpha</version>
+      <version>26.2.build.681-alpha</version>
+      <version>26.2.build.683-alpha</version>
+      <version>26.2.local-SNAPSHOT</version>
+      <version>26.3.local-SNAPSHOT</version>
+    </versions>
+    <lastUpdated>20261127214005</lastUpdated>
+  </versioning>
+</metadata>

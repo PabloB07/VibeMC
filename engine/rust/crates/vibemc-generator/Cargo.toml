@@ -1,0 +1,20 @@
+[package]
+name = "vibemc-generator"
+description = "Generador de proyectos Java (Paper/Folia/Spigot/Purpur/Pufferfish/Leaf) con Gradle Kotlin DSL o Maven"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+handlebars.workspace = true
+vibemc-config = { path = "../vibemc-config" }
+vibemc-compat = { path = "../vibemc-compat" }
+vibemc-template = { path = "../vibemc-template" }
+
+[dev-dependencies]
+tempfile.workspace = true

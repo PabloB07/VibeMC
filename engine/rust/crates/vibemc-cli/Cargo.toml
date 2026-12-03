@@ -1,0 +1,24 @@
+[package]
+name = "vibemc"
+description = "CLI del motor VibeMC (validar, generar, listar versiones)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "vibemc"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+vibemc-config = { path = "../vibemc-config" }
+vibemc-compat = { path = "../vibemc-compat" }
+vibemc-generator = { path = "../vibemc-generator" }
+vibemc-template = { path = "../vibemc-template" }
+tempfile.workspace = true
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }

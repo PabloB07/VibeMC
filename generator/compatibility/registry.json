@@ -1,0 +1,5308 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02",
+  "policy": {
+    "unknown_java_is_incompatible": true,
+    "rule": "si java_minimum es null, la versión no se ofrece como compatible y requiere verificación manual"
+  },
+  "sources": [
+    {
+      "id": "papermc-fill-v3",
+      "url": "https://fill.papermc.io/v3/projects/{project}/versions",
+      "kind": "official",
+      "accessed_at": "2026-12-02"
+    },
+    {
+      "id": "papermc-maven",
+      "url": "https://repo.papermc.io/repository/maven-public/",
+      "kind": "official",
+      "accessed_at": "2026-12-02"
+    },
+    {
+      "id": "spigotmc-nexus",
+      "url": "https://hub.spigotmc.org/nexus/content/repositories/snapshots/",
+      "kind": "official",
+      "accessed_at": "2026-12-02"
+    },
+    {
+      "id": "purpur-api-v2",
+      "url": "https://api.purpurmc.org/v2/purpur",
+      "kind": "official",
+      "accessed_at": "2026-12-02"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "paper",
+      "official_api": "https://fill.papermc.io/v3/projects/paper/versions",
+      "maven_repository": "https://repo.papermc.io/repository/maven-public/",
+      "api_artifact": {
+        "group": "io.papermc.paper",
+        "artifact": "paper-api"
+      },
+      "uses_paper_api": true,
+      "releases": [
+        {
+          "minecraft_version": "26.3",
+          "platform_version": "26.3",
+          "latest_build": 273,
+          "java_minimum": 25,
+          "java_source": "papermc-fill-v3",
+          "support_status": "supported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.3.build.273-stable"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "26.3-rc-3",
+          "platform_version": "26.3-rc-3",
+          "latest_build": 1,
+          "java_minimum": 25,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2026-09-15",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.3-rc-3.build.1-alpha"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "26.2",
+          "platform_version": "26.2",
+          "latest_build": 135,
+          "java_minimum": 25,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2026-11-03",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.2.build.135-stable"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "26.2-rc-2",
+          "platform_version": "26.2-rc-2",
+          "latest_build": 9,
+          "java_minimum": 25,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2026-06-16",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.2-rc-2.build.9-alpha"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "26.1.2",
+          "platform_version": "26.1.2",
+          "latest_build": 74,
+          "java_minimum": 25,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2026-07-26",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.1.2.build.74-stable"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "26.1.1",
+          "platform_version": "26.1.1",
+          "latest_build": 29,
+          "java_minimum": 25,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2026-04-11",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.1.1.build.29-alpha"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11",
+          "platform_version": "1.21.11",
+          "latest_build": 132,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2026-06-15",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-rc3",
+          "platform_version": "1.21.11-rc3",
+          "latest_build": 31,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-12-09",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-rc3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-rc2",
+          "platform_version": "1.21.11-rc2",
+          "latest_build": 29,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-12-08",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-rc2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-rc1",
+          "platform_version": "1.21.11-rc1",
+          "latest_build": 19,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-12-05",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-rc1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-pre5",
+          "platform_version": "1.21.11-pre5",
+          "latest_build": 16,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-12-04",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-pre5-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-pre4",
+          "platform_version": "1.21.11-pre4",
+          "latest_build": 13,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-12-03",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-pre4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-pre3",
+          "platform_version": "1.21.11-pre3",
+          "latest_build": 6,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-12-01",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-pre3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.10",
+          "platform_version": "1.21.10",
+          "latest_build": 130,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2026-01-17",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.10-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9",
+          "platform_version": "1.21.9",
+          "latest_build": 59,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-10-07",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.9-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9-rc1",
+          "platform_version": "1.21.9-rc1",
+          "latest_build": 36,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-09-29",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.9-rc1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9-pre4",
+          "platform_version": "1.21.9-pre4",
+          "latest_build": 22,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-09-29",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.9-pre4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9-pre3",
+          "platform_version": "1.21.9-pre3",
+          "latest_build": 12,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-09-29",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.9-pre3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9-pre2",
+          "platform_version": "1.21.9-pre2",
+          "latest_build": 7,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-09-29",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.9-pre2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.8",
+          "platform_version": "1.21.8",
+          "latest_build": 60,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-11-14",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.8-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.7",
+          "platform_version": "1.21.7",
+          "latest_build": 32,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-07-17",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.7-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.6",
+          "platform_version": "1.21.6",
+          "latest_build": 48,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-07-17",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.6-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.5",
+          "platform_version": "1.21.5",
+          "latest_build": 114,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-07-17",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.5-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.4",
+          "platform_version": "1.21.4",
+          "latest_build": 232,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-07-17",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.3",
+          "platform_version": "1.21.3",
+          "latest_build": 83,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-07-17",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21.1",
+          "platform_version": "1.21.1",
+          "latest_build": 133,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.21",
+          "platform_version": "1.21",
+          "latest_build": 130,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.20.6",
+          "platform_version": "1.20.6",
+          "latest_build": 151,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.6-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.20.5",
+          "platform_version": "1.20.5",
+          "latest_build": 22,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.5-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.20.4",
+          "platform_version": "1.20.4",
+          "latest_build": 499,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.20.2",
+          "platform_version": "1.20.2",
+          "latest_build": 318,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.20.1",
+          "platform_version": "1.20.1",
+          "latest_build": 196,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.20",
+          "platform_version": "1.20",
+          "latest_build": 17,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.19.4",
+          "platform_version": "1.19.4",
+          "latest_build": 550,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.19.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.19.3",
+          "platform_version": "1.19.3",
+          "latest_build": 448,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.19.3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.19.2",
+          "platform_version": "1.19.2",
+          "latest_build": 307,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.19.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.19.1",
+          "platform_version": "1.19.1",
+          "latest_build": 111,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.19.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.19",
+          "platform_version": "1.19",
+          "latest_build": 81,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.19-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.18.2",
+          "platform_version": "1.18.2",
+          "latest_build": 388,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.18.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.18.1",
+          "platform_version": "1.18.1",
+          "latest_build": 216,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.18.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.18",
+          "platform_version": "1.18",
+          "latest_build": 66,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.18-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.17.1",
+          "platform_version": "1.17.1",
+          "latest_build": 411,
+          "java_minimum": 16,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.17.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.17",
+          "platform_version": "1.17",
+          "latest_build": 79,
+          "java_minimum": 16,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.17-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          }
+        },
+        {
+          "minecraft_version": "1.16.5",
+          "platform_version": "1.16.5",
+          "latest_build": 794,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.16.4",
+          "platform_version": "1.16.4",
+          "latest_build": 416,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.16.3",
+          "platform_version": "1.16.3",
+          "latest_build": 253,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.16.2",
+          "platform_version": "1.16.2",
+          "latest_build": 189,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.16.1",
+          "platform_version": "1.16.1",
+          "latest_build": 138,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.15.2",
+          "platform_version": "1.15.2",
+          "latest_build": 393,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.15.1",
+          "platform_version": "1.15.1",
+          "latest_build": 62,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.15",
+          "platform_version": "1.15",
+          "latest_build": 21,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.14.4",
+          "platform_version": "1.14.4",
+          "latest_build": 245,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.14.3",
+          "platform_version": "1.14.3",
+          "latest_build": 134,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.14.2",
+          "platform_version": "1.14.2",
+          "latest_build": 107,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.14.1",
+          "platform_version": "1.14.1",
+          "latest_build": 50,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.14",
+          "platform_version": "1.14",
+          "latest_build": 17,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.13.2",
+          "platform_version": "1.13.2",
+          "latest_build": 657,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.13.1",
+          "platform_version": "1.13.1",
+          "latest_build": 386,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.13",
+          "platform_version": "1.13",
+          "latest_build": 173,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.13-pre7",
+          "platform_version": "1.13-pre7",
+          "latest_build": 12,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.12.2",
+          "platform_version": "1.12.2",
+          "latest_build": 1620,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.12.1",
+          "platform_version": "1.12.1",
+          "latest_build": 1204,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.12",
+          "platform_version": "1.12",
+          "latest_build": 1169,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.11.2",
+          "platform_version": "1.11.2",
+          "latest_build": 1106,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.10.2",
+          "platform_version": "1.10.2",
+          "latest_build": 918,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.9.4",
+          "platform_version": "1.9.4",
+          "latest_build": 775,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.8.8",
+          "platform_version": "1.8.8",
+          "latest_build": 445,
+          "java_minimum": 8,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        },
+        {
+          "minecraft_version": "1.7.10",
+          "platform_version": "1.7.10",
+          "latest_build": 2025,
+          "java_minimum": 6,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": null,
+          "nms_dev_bundle": null
+        }
+      ]
+    },
+    {
+      "platform": "folia",
+      "official_api": "https://fill.papermc.io/v3/projects/folia/versions",
+      "maven_repository": "https://repo.papermc.io/repository/maven-public/",
+      "api_artifact": {
+        "group": "io.papermc.paper",
+        "artifact": "paper-api"
+      },
+      "platform_specific_api": {
+        "group": "dev.folia",
+        "artifact": "folia-api"
+      },
+      "uses_paper_api": true,
+      "regionized_threading": true,
+      "releases": [
+        {
+          "minecraft_version": "26.3",
+          "platform_version": "26.3",
+          "latest_build": 30,
+          "java_minimum": 25,
+          "java_source": "papermc-fill-v3",
+          "support_status": "supported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.3.build.273-stable"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "26.3.build.30-stable"
+          }
+        },
+        {
+          "minecraft_version": "26.2",
+          "platform_version": "26.2",
+          "latest_build": 7,
+          "java_minimum": 25,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2026-11-15",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.2.build.135-stable"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "26.2.build.7-beta"
+          }
+        },
+        {
+          "minecraft_version": "26.1.2",
+          "platform_version": "26.1.2",
+          "latest_build": 8,
+          "java_minimum": 25,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2026-10-14",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.1.2.build.74-stable"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "26.1.2.build.8-stable"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11",
+          "platform_version": "1.21.11",
+          "latest_build": 14,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2026-10-14",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "1.21.11-R0.1-SNAPSHOT"
+          }
+        },
+        {
+          "minecraft_version": "1.21.8",
+          "platform_version": "1.21.8",
+          "latest_build": 6,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-12-31",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.8-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "1.21.8-R0.1-SNAPSHOT"
+          }
+        },
+        {
+          "minecraft_version": "1.21.6",
+          "platform_version": "1.21.6",
+          "latest_build": 6,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-07-17",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.6-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "1.21.6-R0.1-SNAPSHOT"
+          }
+        },
+        {
+          "minecraft_version": "1.21.5",
+          "platform_version": "1.21.5",
+          "latest_build": 12,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-07-17",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.5-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "1.21.5-R0.1-SNAPSHOT"
+          }
+        },
+        {
+          "minecraft_version": "1.21.4",
+          "platform_version": "1.21.4",
+          "latest_build": 6,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": "2025-07-17",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "1.21.4-R0.1-SNAPSHOT"
+          }
+        },
+        {
+          "minecraft_version": "1.20.6",
+          "platform_version": "1.20.6",
+          "latest_build": 6,
+          "java_minimum": 21,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.6-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "1.20.6-R0.1-SNAPSHOT"
+          }
+        },
+        {
+          "minecraft_version": "1.20.4",
+          "platform_version": "1.20.4",
+          "latest_build": 31,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "1.20.4-R0.1-SNAPSHOT"
+          }
+        },
+        {
+          "minecraft_version": "1.20.2",
+          "platform_version": "1.20.2",
+          "latest_build": 20,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "1.20.2-R0.1-SNAPSHOT"
+          }
+        },
+        {
+          "minecraft_version": "1.20.1",
+          "platform_version": "1.20.1",
+          "latest_build": 17,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "1.20.1-R0.1-SNAPSHOT"
+          }
+        },
+        {
+          "minecraft_version": "1.19.4",
+          "platform_version": "1.19.4",
+          "latest_build": 39,
+          "java_minimum": 17,
+          "java_source": "papermc-fill-v3",
+          "support_status": "unsupported",
+          "support_end": null,
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.19.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": true,
+            "plugin": "io.papermc.paperweight:paperweight-userdev",
+            "version": "2.0.0-beta.24",
+            "version_source": "plugins.gradle.org/m2/io/papermc/paperweight/paperweight-userdev/",
+            "note": "la versión exacta compatible con cada Minecraft se resuelve por regla verificada; ver docs/research/platforms-paper-spigot.md"
+          },
+          "platform_specific_api": {
+            "group": "dev.folia",
+            "artifact": "folia-api",
+            "version": "1.19.4-R0.1-SNAPSHOT"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "purpur",
+      "official_api": "https://api.purpurmc.org/v2/purpur",
+      "maven_repository": "https://repo.purpurmc.org/snapshots/",
+      "api_artifact": {
+        "group": "org.purpurmc.purpur",
+        "artifact": "purpur-api"
+      },
+      "uses_paper_api": false,
+      "releases": [
+        {
+          "minecraft_version": "1.14.1",
+          "platform_version": "1.14.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.14.1-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14.2",
+          "platform_version": "1.14.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.14.2-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14.3",
+          "platform_version": "1.14.3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.14.3-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14.4",
+          "platform_version": "1.14.4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.14.4-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.15",
+          "platform_version": "1.15",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.15-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.15.1",
+          "platform_version": "1.15.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.15.1-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.15.2",
+          "platform_version": "1.15.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.15.2-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.1",
+          "platform_version": "1.16.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.16.1-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.2",
+          "platform_version": "1.16.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.16.2-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.3",
+          "platform_version": "1.16.3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.16.3-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.4",
+          "platform_version": "1.16.4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.16.4-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.5",
+          "platform_version": "1.16.5",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 8,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.16.5-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.17",
+          "platform_version": "1.17",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 16,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.17-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.17.1",
+          "platform_version": "1.17.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 16,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.17.1-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18",
+          "platform_version": "1.18",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.18-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18.1",
+          "platform_version": "1.18.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.18.1-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18.2",
+          "platform_version": "1.18.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.18.2-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19",
+          "platform_version": "1.19",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.19-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.1",
+          "platform_version": "1.19.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.19.1-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.2",
+          "platform_version": "1.19.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.19.2-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.3",
+          "platform_version": "1.19.3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.19.3-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.4",
+          "platform_version": "1.19.4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.19.4-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20",
+          "platform_version": "1.20",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.20-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.1",
+          "platform_version": "1.20.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.20.1-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.2",
+          "platform_version": "1.20.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.20.2-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.4",
+          "platform_version": "1.20.4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 17,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.20.4-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.6",
+          "platform_version": "1.20.6",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.20.6-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21",
+          "platform_version": "1.21",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.21-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.1",
+          "platform_version": "1.21.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.21.1-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.3",
+          "platform_version": "1.21.3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.21.3-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.4",
+          "platform_version": "1.21.4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.21.4-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.5",
+          "platform_version": "1.21.5",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.21.5-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.6",
+          "platform_version": "1.21.6",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.21.6-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.7",
+          "platform_version": "1.21.7",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.21.7-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.8",
+          "platform_version": "1.21.8",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.21.8-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9",
+          "platform_version": "1.21.9",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.21.9-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.10",
+          "platform_version": "1.21.10",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.21.10-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11",
+          "platform_version": "1.21.11",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 21,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "1.21.11-R0.1-SNAPSHOT",
+            "version_note": "snapshot resoluble (artefactos con timestamp)"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.1.2",
+          "platform_version": "26.1.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 25,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "26.1.2.build.2592-stable",
+            "version_note": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2",
+          "platform_version": "26.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 25,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "26.2.build.2633-stable",
+            "version_note": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.3",
+          "platform_version": "26.3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "java_minimum_inferred": 25,
+          "java_inference_basis": "papermc-fill-v3 (mismo fork base, NO es verificación oficial de Purpur)",
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.purpurmc.purpur",
+            "artifact": "purpur-api",
+            "version": "26.3.build.2661-stable",
+            "version_note": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "leaf",
+      "official_api": "https://maven.leafmc.one/snapshots/",
+      "maven_repository": "https://maven.leafmc.one/snapshots/",
+      "api_artifact": {
+        "group": "cn.dreeam.leaf",
+        "artifact": "leaf-api"
+      },
+      "uses_paper_api": true,
+      "paper_api_compatibility": "fork de Paper: los plugins de Paper compilan contra paper-api (docs/research/platforms-forks.md)",
+      "releases": [
+        {
+          "minecraft_version": "1.21",
+          "platform_version": "1.21-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": "1.21-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.5",
+          "platform_version": "1.21.5-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": "1.21.5-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.1",
+          "platform_version": "1.21.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": "1.21.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.6",
+          "platform_version": "1.21.6-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": "1.21.6-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.7",
+          "platform_version": "1.21.7-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": "1.21.7-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.4",
+          "platform_version": "1.21.4-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": "1.21.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.8",
+          "platform_version": "1.21.8-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": "1.21.8-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11",
+          "platform_version": "1.21.11-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": "1.21.11-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.1.2.build.659-alpha",
+          "platform_version": "26.1.2.build.659-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.1.2.build.660-alpha",
+          "platform_version": "26.1.2.build.660-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.662-alpha",
+          "platform_version": "26.2.build.662-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.663-alpha",
+          "platform_version": "26.2.build.663-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.664-alpha",
+          "platform_version": "26.2.build.664-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.666-alpha",
+          "platform_version": "26.2.build.666-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.667-alpha",
+          "platform_version": "26.2.build.667-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.668-alpha",
+          "platform_version": "26.2.build.668-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.669-alpha",
+          "platform_version": "26.2.build.669-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.672-alpha",
+          "platform_version": "26.2.build.672-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.673-alpha",
+          "platform_version": "26.2.build.673-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.674-alpha",
+          "platform_version": "26.2.build.674-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.675-alpha",
+          "platform_version": "26.2.build.675-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.676-alpha",
+          "platform_version": "26.2.build.676-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.677-alpha",
+          "platform_version": "26.2.build.677-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.678-alpha",
+          "platform_version": "26.2.build.678-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.679-alpha",
+          "platform_version": "26.2.build.679-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.680-alpha",
+          "platform_version": "26.2.build.680-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.681-alpha",
+          "platform_version": "26.2.build.681-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2.build.683-alpha",
+          "platform_version": "26.2.build.683-alpha",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": null
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2",
+          "platform_version": "26.2.local-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": "26.2.local-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.3",
+          "platform_version": "26.3.local-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "cn.dreeam.leaf",
+            "artifact": "leaf-api",
+            "version": "26.3.local-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "pufferfish",
+      "official_api": "https://repo.pufferfish.io (no responde: TLS)",
+      "maven_repository": "https://repo.papermc.io/repository/maven-public/",
+      "api_artifact": {
+        "group": "io.papermc.paper",
+        "artifact": "paper-api"
+      },
+      "uses_paper_api": true,
+      "releases": [
+        {
+          "minecraft_version": "26.3",
+          "platform_version": "26.3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.3.build.273-stable"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.3-rc-3",
+          "platform_version": "26.3-rc-3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.3-rc-3.build.1-alpha"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2",
+          "platform_version": "26.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.2.build.135-stable"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2-rc-2",
+          "platform_version": "26.2-rc-2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.2-rc-2.build.9-alpha"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.1.2",
+          "platform_version": "26.1.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.1.2.build.74-stable"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.1.1",
+          "platform_version": "26.1.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "26.1.1.build.29-alpha"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11",
+          "platform_version": "1.21.11",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-rc3",
+          "platform_version": "1.21.11-rc3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-rc3-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-rc2",
+          "platform_version": "1.21.11-rc2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-rc2-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-rc1",
+          "platform_version": "1.21.11-rc1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-rc1-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-pre5",
+          "platform_version": "1.21.11-pre5",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-pre5-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-pre4",
+          "platform_version": "1.21.11-pre4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-pre4-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11-pre3",
+          "platform_version": "1.21.11-pre3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.11-pre3-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.10",
+          "platform_version": "1.21.10",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.10-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9",
+          "platform_version": "1.21.9",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.9-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9-rc1",
+          "platform_version": "1.21.9-rc1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.9-rc1-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9-pre4",
+          "platform_version": "1.21.9-pre4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.9-pre4-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9-pre3",
+          "platform_version": "1.21.9-pre3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.9-pre3-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9-pre2",
+          "platform_version": "1.21.9-pre2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.9-pre2-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.8",
+          "platform_version": "1.21.8",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.8-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.7",
+          "platform_version": "1.21.7",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.7-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.6",
+          "platform_version": "1.21.6",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.6-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.5",
+          "platform_version": "1.21.5",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.5-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.4",
+          "platform_version": "1.21.4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.4-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.3",
+          "platform_version": "1.21.3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.3-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.1",
+          "platform_version": "1.21.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21.1-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21",
+          "platform_version": "1.21",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.21-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.6",
+          "platform_version": "1.20.6",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.6-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.5",
+          "platform_version": "1.20.5",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.5-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.4",
+          "platform_version": "1.20.4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.4-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.2",
+          "platform_version": "1.20.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.2-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.1",
+          "platform_version": "1.20.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20.1-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20",
+          "platform_version": "1.20",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.20-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.4",
+          "platform_version": "1.19.4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.19.4-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.3",
+          "platform_version": "1.19.3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.19.3-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.2",
+          "platform_version": "1.19.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.19.2-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.1",
+          "platform_version": "1.19.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.19.1-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19",
+          "platform_version": "1.19",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.19-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18.2",
+          "platform_version": "1.18.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.18.2-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18.1",
+          "platform_version": "1.18.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.18.1-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18",
+          "platform_version": "1.18",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.18-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.17.1",
+          "platform_version": "1.17.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.17.1-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.17",
+          "platform_version": "1.17",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "io.papermc.paper",
+            "artifact": "paper-api",
+            "version": "1.17-R0.1-SNAPSHOT"
+          },
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.5",
+          "platform_version": "1.16.5",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.4",
+          "platform_version": "1.16.4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.3",
+          "platform_version": "1.16.3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.2",
+          "platform_version": "1.16.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.1",
+          "platform_version": "1.16.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.15.2",
+          "platform_version": "1.15.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.15.1",
+          "platform_version": "1.15.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.15",
+          "platform_version": "1.15",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14.4",
+          "platform_version": "1.14.4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14.3",
+          "platform_version": "1.14.3",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14.2",
+          "platform_version": "1.14.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14.1",
+          "platform_version": "1.14.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14",
+          "platform_version": "1.14",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.13.2",
+          "platform_version": "1.13.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.13.1",
+          "platform_version": "1.13.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.13",
+          "platform_version": "1.13",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.13-pre7",
+          "platform_version": "1.13-pre7",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.12.2",
+          "platform_version": "1.12.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.12.1",
+          "platform_version": "1.12.1",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.12",
+          "platform_version": "1.12",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.11.2",
+          "platform_version": "1.11.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.10.2",
+          "platform_version": "1.10.2",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.9.4",
+          "platform_version": "1.9.4",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.8.8",
+          "platform_version": "1.8.8",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.7.10",
+          "platform_version": "1.7.10",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": null,
+          "api_artifact_note": "Pufferfish no publica artifact propio (404 verificado); se compila contra paper-api",
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        }
+      ]
+    },
+    {
+      "platform": "spigot",
+      "official_api": "https://hub.spigotmc.org/nexus/content/repositories/snapshots/",
+      "maven_repository": "https://hub.spigotmc.org/nexus/content/repositories/snapshots/",
+      "api_artifact": {
+        "group": "org.spigotmc",
+        "artifact": "spigot-api"
+      },
+      "uses_paper_api": false,
+      "releases": [
+        {
+          "minecraft_version": "1.8",
+          "platform_version": "1.8-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.8-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.8.3",
+          "platform_version": "1.8.3-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.8.3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.8.4",
+          "platform_version": "1.8.4-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.8.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.8.5",
+          "platform_version": "1.8.5-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.8.5-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.8.6",
+          "platform_version": "1.8.6-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.8.6-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.8.7",
+          "platform_version": "1.8.7-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.8.7-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.8.8",
+          "platform_version": "1.8.8-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.8.8-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.9",
+          "platform_version": "1.9-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.9-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.9.2",
+          "platform_version": "1.9.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.9.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.9.4",
+          "platform_version": "1.9.4-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.9.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.10",
+          "platform_version": "1.10-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.10-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.10.2",
+          "platform_version": "1.10.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.10.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.11",
+          "platform_version": "1.11-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.11-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.11.1",
+          "platform_version": "1.11.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.11.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.11.2",
+          "platform_version": "1.11.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.11.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.12",
+          "platform_version": "1.12-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.12-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.12.1",
+          "platform_version": "1.12.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.12.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.12.2",
+          "platform_version": "1.12.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.12.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.13-pre7",
+          "platform_version": "1.13-pre7-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.13-pre7-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.13",
+          "platform_version": "1.13-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.13-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.13.1",
+          "platform_version": "1.13.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.13.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.13.2",
+          "platform_version": "1.13.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.13.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14",
+          "platform_version": "1.14-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.14-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14.1",
+          "platform_version": "1.14.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.14.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14.2",
+          "platform_version": "1.14.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.14.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14.3",
+          "platform_version": "1.14.3-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.14.3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.14.4",
+          "platform_version": "1.14.4-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.14.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.15",
+          "platform_version": "1.15-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.15-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.15.1",
+          "platform_version": "1.15.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.15.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.15.2",
+          "platform_version": "1.15.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.15.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.1",
+          "platform_version": "1.16.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.16.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.2",
+          "platform_version": "1.16.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.16.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.3",
+          "platform_version": "1.16.3-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.16.3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.4",
+          "platform_version": "1.16.4-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.16.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.16.5",
+          "platform_version": "1.16.5-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.16.5-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.17",
+          "platform_version": "1.17-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.17-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.17.1",
+          "platform_version": "1.17.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.17.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18-rc3",
+          "platform_version": "1.18-rc3-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.18-rc3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18-pre5",
+          "platform_version": "1.18-pre5-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.18-pre5-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18-pre8",
+          "platform_version": "1.18-pre8-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.18-pre8-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18",
+          "platform_version": "1.18-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.18-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18.1",
+          "platform_version": "1.18.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.18.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.18.2",
+          "platform_version": "1.18.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.18.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19",
+          "platform_version": "1.19-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.19-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.1",
+          "platform_version": "1.19.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.19.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.2",
+          "platform_version": "1.19.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.19.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.3",
+          "platform_version": "1.19.3-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.19.3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.19.4",
+          "platform_version": "1.19.4-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.19.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20",
+          "platform_version": "1.20-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.20-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.1",
+          "platform_version": "1.20.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.20.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.2",
+          "platform_version": "1.20.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.20.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.3",
+          "platform_version": "1.20.3-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.20.3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.4",
+          "platform_version": "1.20.4-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.20.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.5",
+          "platform_version": "1.20.5-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.20.5-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.20.6",
+          "platform_version": "1.20.6-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.20.6-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21",
+          "platform_version": "1.21-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.1",
+          "platform_version": "1.21.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.2",
+          "platform_version": "1.21.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.3",
+          "platform_version": "1.21.3-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21.3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.4",
+          "platform_version": "1.21.4-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21.4-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.5",
+          "platform_version": "1.21.5-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21.5-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.6",
+          "platform_version": "1.21.6-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21.6-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.7",
+          "platform_version": "1.21.7-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21.7-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.8",
+          "platform_version": "1.21.8-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21.8-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.9",
+          "platform_version": "1.21.9-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21.9-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.10",
+          "platform_version": "1.21.10-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21.10-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "1.21.11",
+          "platform_version": "1.21.11-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "1.21.11-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.1",
+          "platform_version": "26.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "26.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.1.1",
+          "platform_version": "26.1.1-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "26.1.1-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.1.2",
+          "platform_version": "26.1.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "26.1.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.2",
+          "platform_version": "26.2-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "26.2-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        },
+        {
+          "minecraft_version": "26.3",
+          "platform_version": "26.3-R0.1-SNAPSHOT",
+          "latest_build": null,
+          "java_minimum": null,
+          "java_source": null,
+          "support_status": "unknown",
+          "api_artifact": {
+            "group": "org.spigotmc",
+            "artifact": "spigot-api",
+            "version": "26.3-R0.1-SNAPSHOT"
+          },
+          "nms_dev_bundle": {
+            "available": false,
+            "note": "no verificado"
+          }
+        }
+      ]
+    }
+  ]
+}

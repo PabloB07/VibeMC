@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-03",
+  "policy": "Toda coordenada proviene de un repositorio oficial verificado. Las librerías fuera de Maven Central declaran su repositorio oficial, que se añade explícitamente al build; JitPack solo se añade cuando una dependencia lo requiere.",
+  "platform_apis": [
+    {
+      "platform": "paper",
+      "artifact": { "group": "io.papermc.paper", "artifact": "paper-api" },
+      "repository": { "name": "papermc", "url": "https://repo.papermc.io/repository/maven-public/" },
+      "source": "maven-metadata verificado 2026-12-02 (26.3.build.273-stable)"
+    },
+    {
+      "platform": "folia",
+      "artifact": { "group": "io.papermc.paper", "artifact": "paper-api" },
+      "repository": { "name": "papermc", "url": "https://repo.papermc.io/repository/maven-public/" },
+      "source": "fill.papermc.io v3 para folia; folia-api no existe (404 verificado 2026-12-02), se compila contra paper-api"
+    },
+    {
+      "platform": "spigot",
+      "artifact": { "group": "org.spigotmc", "artifact": "spigot-api" },
+      "repository": { "name": "spigotmc-snapshots", "url": "https://hub.spigotmc.org/nexus/content/repositories/snapshots/" },
+      "source": "maven-metadata verificado 2026-12-02 (26.3-R0.1-SNAPSHOT)"
+    },
+    {
+      "platform": "purpur",
+      "artifact": { "group": "org.purpurmc.purpur", "artifact": "purpur-api" },
+      "repository": { "name": "purpur-snapshots", "url": "https://repo.purpurmc.org/snapshots/" },
+      "source": "maven-metadata + listado de directorios verificado 2026-12-02 (26.3.build.2661-stable, 1.21.4-R0.1-SNAPSHOT)"
+    },
+    {
+      "platform": "pufferfish",
+      "artifact": null,
+      "repository": null,
+      "source": "pendiente de verificación: repo.pufferfish.io no responde (TLS) y el fork declara compatibilidad con paper-api en su documentación; ver docs/research/platforms-forks.md"
+    },
+    {
+      "platform": "leaf",
+      "artifact": null,
+      "repository": null,
+      "source": "pendiente de verificación: maven.leafmc.one no publica paper-api; ver docs/research/platforms-forks.md"
+    }
+  ],
+  "libraries": [
+    {
+      "id": "adventure",
+      "label": "Adventure API",
+      "artifact": { "group": "net.kyori", "artifact": "adventure-api", "version": "5.2.0" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central maven-metadata 2026-12-02",
+      "requires": [],
+      "annotation_processor": false
+    },
+    {
+      "id": "minimessage",
+      "label": "MiniMessage",
+      "artifact": { "group": "net.kyori", "artifact": "adventure-text-minimessage", "version": "5.2.0" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central maven-metadata 2026-12-02",
+      "requires": ["adventure"],
+      "annotation_processor": false
+    },
+    {
+      "id": "hikaricp",
+      "label": "HikariCP",
+      "artifact": { "group": "com.zaxxer", "artifact": "HikariCP", "version": "7.1.0" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central maven-metadata 2026-12-02",
+      "requires": ["slf4j"],
+      "annotation_processor": false
+    },
+    {
+      "id": "configurate",
+      "label": "Configurate (YAML)",
+      "artifact": { "group": "org.spongepowered", "artifact": "configurate-yaml", "version": "4.2.0" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central maven-metadata 2026-12-02",
+      "requires": [],
+      "annotation_processor": false
+    },
+    {
+      "id": "slf4j",
+      "label": "SLF4J",
+      "artifact": { "group": "org.slf4j", "artifact": "slf4j-api", "version": "2.0.20" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central; <release> marca 2.1.0-alpha1 (pre-release), se usa la última estable 2.0.20 verificado 2026-12-02",
+      "requires": [],
+      "annotation_processor": false
+    },
+    {
+      "id": "lombok",
+      "label": "Lombok",
+      "artifact": { "group": "org.projectlombok", "artifact": "lombok", "version": "1.18.48" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central maven-metadata 2026-12-02; soporta JDK 25 desde 1.18.40",
+      "requires": [],
+      "annotation_processor": true
+    },
+    {
+      "id": "placeholderapi",
+      "label": "PlaceholderAPI",
+      "artifact": { "group": "me.clip", "artifact": "placeholderapi", "version": "2.12.3" },
+      "repository": "https://repo.helpch.at/releases",
+      "repo_kind": "third_party",
+      "source": "repo.extendedclip.com metadata (redirige a repo.helpch.at/releases); versión 2.12.3 verificada con metadata, POM y JAR el 2026-12-03",
+      "requires": [],
+      "annotation_processor": false
+    },
+    {
+      "id": "vault",
+      "label": "Vault API",
+      "artifact": { "group": "com.github.MilkBowl", "artifact": "VaultAPI", "version": "1.7.1" },
+      "repository": "https://jitpack.io",
+      "repo_kind": "third_party",
+      "source": "docs/research/toolchain-gradle-maven.md (no está en Maven Central; requiere JitPack)",
+      "requires": [],
+      "annotation_processor": false
+    },
+    {
+      "id": "packetevents",
+      "label": "PacketEvents",
+      "artifact": { "group": "io.github.retrooper.packetevents", "artifact": "packetevents-spigot", "version": "v2.13.0" },
+      "repository": "https://jitpack.io",
+      "repo_kind": "third_party",
+      "source": "docs/research/toolchain-gradle-maven.md (no está en Maven Central; requiere JitPack)",
+      "requires": [],
+      "annotation_processor": false
+    },
+    {
+      "id": "protocollib",
+      "label": "ProtocolLib",
+      "artifact": null,
+      "repository": null,
+      "source": "pendiente de verificación de repositorio oficial (dmulloy); no se declara coordenada inventada"
+    },
+    {
+      "id": "sqlite-jdbc",
+      "label": "SQLite JDBC",
+      "artifact": { "group": "org.xerial", "artifact": "sqlite-jdbc", "version": "3.54.1.0" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central maven-metadata 2026-12-02",
+      "requires": [],
+      "annotation_processor": false
+    },
+    {
+      "id": "mysql-connector",
+      "label": "MySQL Connector/J",
+      "artifact": { "group": "com.mysql", "artifact": "mysql-connector-j", "version": "26.10.0" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central maven-metadata 2026-12-02",
+      "requires": [],
+      "annotation_processor": false
+    },
+    {
+      "id": "postgresql",
+      "label": "PostgreSQL JDBC",
+      "artifact": { "group": "org.postgresql", "artifact": "postgresql", "version": "42.7.15" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central maven-metadata 2026-12-02",
+      "requires": [],
+      "annotation_processor": false
+    },
+    {
+      "id": "jedis",
+      "label": "Jedis (Redis)",
+      "artifact": { "group": "redis.clients", "artifact": "jedis", "version": "8.1.0" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central maven-metadata 2026-12-02 (lettuce solo publica beta 8.0.0, se prefiere jedis estable)",
+      "requires": [],
+      "annotation_processor": false
+    },
+    {
+      "id": "commandapi",
+      "label": "CommandAPI",
+      "artifact": { "group": "dev.jorel", "artifact": "commandapi", "version": "12.0.0" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central maven-metadata 2026-12-02",
+      "requires": [],
+      "annotation_processor": false
+    },
+    {
+      "id": "bstats",
+      "label": "bStats (métricas)",
+      "artifact": { "group": "org.bstats", "artifact": "bstats-bukkit", "version": "3.2.1" },
+      "repository": "https://repo1.maven.org/maven2",
+      "source": "Maven Central maven-metadata 2026-12-02",
+      "requires": [],
+      "annotation_processor": false
+    }
+  ],
+  "toolchains": [
+    {
+      "id": "gradle",
+      "distribution": "9.9.3",
+      "min_for_jdk25": "9.1.0",
+      "source": "docs.gradle.org/current/userguide/compatibility.html verificado 2026-12-02; services.gradle.org/distributions/gradle-9.9.3-bin.zip"
+    },
+    {
+      "id": "gradle-shadow",
+      "plugin": "com.gradleup.shadow",
+      "version": "9.6.1",
+      "source": "Maven Central com/gradleup/shadow/shadow-gradle-plugin verificado 2026-12-02"
+    },
+    {
+      "id": "gradle-foojay",
+      "plugin": "org.gradle.toolchains.foojay-resolver-convention",
+      "version": "1.0.0",
+      "source": "plugins.gradle.org/m2 verificado 2026-12-02; sustituye a org.foojay.gradle (roto en Gradle 9)"
+    },
+    {
+      "id": "gradle-paperweight-userdev",
+      "plugin": "io.papermc.paperweight:paperweight-userdev",
+      "version": "2.0.0-beta.24",
+      "source": "plugins.gradle.org/m2 verificado 2026-12-02 (repo.papermc.io publica 1.5.0 desactualizado)"
+    },
+    {
+      "id": "maven-compiler",
+      "plugin": "org.apache.maven.plugins:maven-compiler-plugin",
+      "version": "3.15.0",
+      "source": "Maven Central verificado 2026-12-02 (4.0.0-beta-5 es pre-release)"
+    },
+    {
+      "id": "maven-shade",
+      "plugin": "org.apache.maven.plugins:maven-shade-plugin",
+      "version": "3.6.2",
+      "source": "Maven Central maven-metadata 2026-12-02"
+    },
+    {
+      "id": "maven-surefire",
+      "plugin": "org.apache.maven.plugins:maven-surefire-plugin",
+      "version": "3.6.1",
+      "source": "Maven Central maven-metadata 2026-12-02"
+    }
+  ],
+  "junit": {
+    "artifact": { "group": "org.junit.jupiter", "artifact": "junit-jupiter", "version": "5.14.5" },
+    "source": "Maven Central maven-metadata 2026-12-02 (6.2.0-M1 es milestone)"
+  },
+  "java": {
+    "lts": [
+      { "version": 21, "support_end": "2031-09" },
+      { "version": 25, "support_end": "2033-09" }
+    ],
+    "source": "Adoptium support roadmap + docs de Paper (1.20.5+ → Java 21, 26.1+ → Java 25) verificado 2026-12-02"
+  }
+}

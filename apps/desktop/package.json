@@ -79,7 +79,12 @@
       "target": [
         "AppImage"
       ],
+      "icon": "build/icon.png",
       "extraResources": [
+        {
+          "from": "build/icon.png",
+          "to": "app-icon.png"
+        },
         {
           "from": "../../engine/rust/target/release/vibemc",
           "to": "engine/vibemc"
@@ -92,8 +97,13 @@
       "target": [
         "nsis"
       ],
+      "icon": "build/icon.ico",
       "signExecutable": false,
       "extraResources": [
+        {
+          "from": "build/icon.ico",
+          "to": "app-icon.ico"
+        },
         {
           "from": "../../engine/rust/target/x86_64-pc-windows-gnu/release/vibemc.exe",
           "to": "engine/vibemc.exe"
@@ -104,6 +114,9 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
       "include": "build/installer.nsh"
     }
   }

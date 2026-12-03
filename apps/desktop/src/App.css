@@ -20,12 +20,24 @@
 
 .brand {
   display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 0 9px;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
 }
 
-.brand-mark,
+.brand-picture {
+  display: block;
+  width: 100%;
+  max-width: 190px;
+}
+
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
 .review-icon {
   display: grid;
   place-items: center;
@@ -34,34 +46,8 @@
   border: 1px solid #304a36;
 }
 
-.brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-}
-
-.brand strong,
-.brand span {
-  display: block;
-}
-
-.brand strong {
-  color: #f3f6f2;
-  font-size: 15px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.brand span {
-  margin-top: 4px;
-  color: #687781;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-}
-
 .workspace-label {
-  margin: 48px 10px 12px;
+  margin: 24px 10px 12px;
   color: #65727c;
   font-size: 9px;
   font-weight: 700;
@@ -1335,7 +1321,6 @@ a:focus-visible {
     padding: 0;
   }
 
-  .brand > div:last-child,
   .workspace-label,
   .step-text,
   .step-arrow,

@@ -21,6 +21,13 @@ function getEnginePath() {
   return path.join(projectRoot, 'engine', 'rust', 'target', 'debug', executable);
 }
 
+function getAppIconPath() {
+  const iconName = process.platform === 'win32' ? 'icon.ico' : 'icon.png';
+  return app.isPackaged
+    ? path.join(process.resourcesPath, `app-${iconName}`)
+    : path.join(projectRoot, 'apps', 'desktop', 'build', iconName);
+}
+
 function runEngine(args, cwd = projectRoot, timeoutMs = buildTimeoutMs) {
   const executable = getEnginePath();
   return new Promise((resolve, reject) => {
@@ -224,6 +231,7 @@ function createWindow() {
     minWidth: 760,
     minHeight: 640,
     backgroundColor: '#0b1117',
+    icon: getAppIconPath(),
     title: 'VibeMC',
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),

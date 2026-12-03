@@ -30,6 +30,7 @@ import {
   toProjectConfig,
   utilityOptions,
 } from './lib/projectConfig';
+import vibemcLogo from './assets/vibemc-logo.png';
 import paperIcon from './assets/platform-icons/paper.ico';
 import foliaIcon from './assets/platform-icons/folia-logo.png';
 import purpurIcon from './assets/platform-icons/purpur.svg';
@@ -232,8 +233,10 @@ function App() {
     <main className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-mark"><WandSparkles size={20} /></div>
-          <div><strong>VibeMC</strong><span>PLUGIN STUDIO</span></div>
+          <picture className="brand-picture">
+            <source media="(max-width: 800px)" srcSet="./vibemc-icon.png" />
+            <img className="brand-logo" src={vibemcLogo} alt="VibeMC Plugin Studio" />
+          </picture>
         </div>
 
         <div className="workspace-label">ESPACIO DE TRABAJO</div>

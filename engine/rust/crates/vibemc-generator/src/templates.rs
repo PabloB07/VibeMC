@@ -46,14 +46,30 @@ import org.bukkit.plugin.java.JavaPlugin;
  * <p>Generado por VibeMC (plataforma {{platform}} {{minecraft_version}}, Java {{java_version}}).
  * No es un IDE: este archivo es un punto de partida, no un editor.</p>
  */
-public final class {{main_class}} extends JavaPlugin {
+public final class {{main_class}} extends JavaPlugin{{#if multi_module}} implements {{main_class}}Api{{/if}} {
 
     private static {{main_class}} instance;
+{{#if components.command_system}}
+    private CommandManager commandManager;
+{{/if}}
 
     @Override
     public void onEnable() {
         instance = this;
         saveDefaultConfig();
+{{#if components.command_system}}
+        commandManager = new CommandManager(this);
+        commandManager.register("reload", "{{artifact}}.admin", (sender, args) -> {
+            if (args.length != 0) {
+                sender.sendMessage("Uso: /{{artifact}} reload");
+                return true;
+            }
+            reloadConfig();
+            sender.sendMessage("Configuración de {{name}} recargada.");
+            return true;
+        });
+        commandManager.bind("{{artifact}}");
+{{/if}}
         getLogger().info("{{name}} {{version}} habilitado ({{platform}} {{minecraft_version}}).");
     }
 
@@ -61,6 +77,18 @@ public final class {{main_class}} extends JavaPlugin {
     public void onDisable() {
         getLogger().info("{{name}} {{version}} deshabilitado.");
     }
+
+{{#if multi_module}}
+    @Override
+    public String version() {
+        return getDescription().getVersion();
+    }
+
+    @Override
+    public void reload() {
+        reloadConfig();
+    }
+{{/if}}
 
     /**
      * Instancia única del plugin.
@@ -71,6 +99,41 @@ public final class {{main_class}} extends JavaPlugin {
         return instance;
     }
 }
+"#;
+
+const MODULE_API_JAVA: &str = r#"package {{package}};
+
+/**
+ * Contrato público del plugin, separado de su implementación Paper.
+ */
+public interface {{main_class}}Api {
+
+    String version();
+
+    void reload();
+}
+"#;
+
+const NMS_GUIDE: &str = r#"# Desarrollo NMS
+
+Este proyecto usa Paperweight Userdev y el dev bundle verificado para
+{{platform}} {{minecraft_version}}. Los artefactos del servidor se descargan
+desde PaperMC durante el primer build; no se redistribuyen con el proyecto.
+
+El NMS es una API interna y puede cambiar entre versiones. Mantén el código
+dependiente de NMS aislado de las clases que usan únicamente la API Bukkit/Paper
+y vuelve a compilar para cada versión seleccionada.
+
+{{#if paperweight_reobf}}
+Para versiones anteriores a Minecraft 26.1, Gradle ejecuta `reobfJar` al
+compilar para producir el JAR que corresponde a los mappings de producción.
+{{else}}
+Desde Minecraft 26.1 Paper usa mappings de producción y no requiere
+reobfuscación del JAR.
+{{/if}}
+
+NMS solo está habilitado para releases con dev bundle verificado en el registro
+de VibeMC. No se ofrece mediante Maven.
 "#;
 
 const MESSAGE_MANAGER: &str = r#"package {{package}};
@@ -189,13 +252,18 @@ public final class ConfigManager {
 
 const COMMAND_MANAGER: &str = r#"package {{package}};
 
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.plugin.Plugin;
 
 /**
@@ -204,11 +272,18 @@ import org.bukkit.plugin.Plugin;
  * <p>Registra un único ejecutor raíz y despacha por subcomando, de modo que
  * añadir un subcomando no obliga a tocar {@code plugin.yml}.</p>
  */
-public final class CommandManager implements CommandExecutor {
+public final class CommandManager implements CommandExecutor, TabCompleter {
 
     private final {{main_class}} plugin;
-    private final Map<String, CommandHandler> handlers = new HashMap<>();
-    private final MessageManager messages;
+    private final Map<String, Subcommand> handlers = new LinkedHashMap<>();
+    private String rootCommandName;
+
+    private record Subcommand(
+            String permission,
+            CommandHandler handler,
+            CommandSuggester suggester
+    ) {
+    }
 
     /**
      * Manejador de un subcomando.
@@ -225,9 +300,21 @@ public final class CommandManager implements CommandExecutor {
         boolean run(CommandSender sender, String[] args);
     }
 
-    public CommandManager({{main_class}} plugin, MessageManager messages) {
+    @FunctionalInterface
+    public interface CommandSuggester {
+        List<String> suggest(CommandSender sender, String[] args);
+    }
+
+    public CommandManager({{main_class}} plugin) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
-        this.messages = Objects.requireNonNull(messages, "messages");
+        register("help", null, (sender, args) -> {
+            if (args.length != 0) {
+                sender.sendMessage("Uso: /" + rootCommandName + " help");
+                return true;
+            }
+            sendHelp(sender);
+            return true;
+        });
     }
 
     /**
@@ -237,7 +324,58 @@ public final class CommandManager implements CommandExecutor {
      * @param handler manejador
      */
     public void register(String name, CommandHandler handler) {
-        handlers.put(Objects.requireNonNull(name, "name").toLowerCase(java.util.Locale.ROOT), handler);
+        register(name, null, handler);
+    }
+
+    public void register(String name, String permission, CommandHandler handler) {
+        register(name, permission, handler, null);
+    }
+
+    /**
+     * Registra un subcomando con permiso y sugerencias de argumentos opcionales.
+     *
+     * @param name nombre del subcomando
+     * @param permission permiso requerido, o {@code null} si es público
+     * @param handler manejador
+     * @param suggester proveedor de sugerencias, o {@code null} si no hay
+     */
+    public void register(
+            String name,
+            String permission,
+            CommandHandler handler,
+            CommandSuggester suggester
+    ) {
+        String key = normalizeName(name);
+        Objects.requireNonNull(handler, "handler");
+        Subcommand subcommand = new Subcommand(
+                permission == null || permission.isBlank() ? null : permission,
+                handler,
+                suggester
+        );
+        if (handlers.putIfAbsent(key, subcommand) != null) {
+            throw new IllegalArgumentException("Subcommand already registered: " + key);
+        }
+    }
+
+    private static String normalizeName(String name) {
+        String key = Objects.requireNonNull(name, "name").toLowerCase(Locale.ROOT);
+        if (!key.matches("[a-z0-9][a-z0-9_-]*")) {
+            throw new IllegalArgumentException("Invalid subcommand name: " + name);
+        }
+        return key;
+    }
+
+    private boolean canUse(CommandSender sender, Subcommand subcommand) {
+        return subcommand.permission() == null || sender.hasPermission(subcommand.permission());
+    }
+
+    private void sendHelp(CommandSender sender) {
+        sender.sendMessage("Comandos disponibles para /" + rootCommandName + ":");
+        handlers.entrySet().stream()
+                .filter(entry -> canUse(sender, entry.getValue()))
+                .map(entry -> "/" + rootCommandName + " " + entry.getKey())
+                .sorted(Comparator.naturalOrder())
+                .forEach(sender::sendMessage);
     }
 
     /**
@@ -246,24 +384,78 @@ public final class CommandManager implements CommandExecutor {
      * @param commandName nombre del comando en {@code plugin.yml}
      */
     public void bind(String commandName) {
-        PluginCommand command = plugin.getCommand(commandName);
-        if (command != null) {
-            command.setExecutor(this);
+        String normalized = Objects.requireNonNull(commandName, "commandName").trim();
+        if (normalized.isEmpty()) {
+            throw new IllegalArgumentException("commandName cannot be blank");
         }
+        PluginCommand command = plugin.getCommand(normalized);
+        if (command == null) {
+            throw new IllegalStateException(
+                    "Command '/" + normalized + "' is missing from plugin.yml"
+            );
+        }
+        rootCommandName = command.getName();
+        command.setExecutor(this);
+        command.setTabCompleter(this);
     }
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            messages.send(sender, "no-args", label);
+            sendHelp(sender);
             return true;
         }
-        CommandHandler handler = handlers.get(args[0].toLowerCase(java.util.Locale.ROOT));
-        if (handler == null) {
-            messages.send(sender, "unknown-subcommand", args[0]);
+        Subcommand subcommand = handlers.get(args[0].toLowerCase(Locale.ROOT));
+        if (subcommand == null) {
+            sender.sendMessage(
+                    "Subcomando desconocido: " + args[0] + ". Usa /" + label + " help."
+            );
             return true;
         }
-        return handler.run(sender, java.util.Arrays.copyOfRange(args, 1, args.length));
+        if (!canUse(sender, subcommand)) {
+            sender.sendMessage("No tienes permiso para usar este subcomando.");
+            return true;
+        }
+        return subcommand.handler().run(sender, java.util.Arrays.copyOfRange(args, 1, args.length));
+    }
+
+    @Override
+    public List<String> onTabComplete(
+            CommandSender sender,
+            Command command,
+            String alias,
+            String[] args
+    ) {
+        if (args.length == 0) {
+            return List.of();
+        }
+        if (args.length == 1) {
+            String prefix = args[0].toLowerCase(Locale.ROOT);
+            List<String> matches = new ArrayList<>();
+            handlers.forEach((name, subcommand) -> {
+                if (canUse(sender, subcommand) && name.startsWith(prefix)) {
+                    matches.add(name);
+                }
+            });
+            return matches;
+        }
+        Subcommand subcommand = handlers.get(args[0].toLowerCase(Locale.ROOT));
+        if (subcommand == null || !canUse(sender, subcommand) || subcommand.suggester() == null) {
+            return List.of();
+        }
+        List<String> suggestions = Objects.requireNonNull(
+                subcommand.suggester().suggest(
+                        sender,
+                        java.util.Arrays.copyOfRange(args, 1, args.length)
+                ),
+                "Command suggester returned null"
+        );
+        String prefix = args[args.length - 1].toLowerCase(Locale.ROOT);
+        return suggestions.stream()
+                .filter(Objects::nonNull)
+                .filter(value -> value.toLowerCase(Locale.ROOT).startsWith(prefix))
+                .sorted(Comparator.naturalOrder())
+                .toList();
     }
 
     /**
@@ -343,7 +535,7 @@ public final class SchedulerManager {
 
     public SchedulerManager(JavaPlugin plugin) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
-        this.regionized = plugin.getServer().isPrimaryThread() && paperGlobalScheduler() != null;
+        this.regionized = "Folia".equalsIgnoreCase(plugin.getServer().getName());
     }
 
     private io.papermc.paper.threadedregions.scheduler.GlobalRegionScheduler paperGlobalScheduler() {
@@ -392,7 +584,7 @@ public final class SchedulerManager {
         Objects.requireNonNull(task, "task");
         Objects.requireNonNull(retired, "retired");
         if (regionized) {
-            entity.getScheduler().run(plugin, task, retired);
+            entity.getScheduler().run(plugin, scheduledTask -> task.run(), retired);
         } else {
             runGlobal(task);
         }
@@ -405,7 +597,11 @@ public final class SchedulerManager {
      */
     public void runAsync(Runnable task) {
         Objects.requireNonNull(task, "task");
-        plugin.getServer().getScheduler().runTaskAsynchronously(plugin, task);
+        if (regionized) {
+            plugin.getServer().getAsyncScheduler().runNow(plugin, scheduledTask -> task.run());
+        } else {
+            plugin.getServer().getScheduler().runTaskAsynchronously(plugin, task);
+        }
     }
 
     /**
@@ -416,7 +612,12 @@ public final class SchedulerManager {
      * @param period ticks entre ejecuciones
      */
     public void runTimer(Runnable task, long delay, long period) {
-        plugin.getServer().getScheduler().runTaskTimer(plugin, task, delay, period);
+        Objects.requireNonNull(task, "task");
+        if (regionized) {
+            paperGlobalScheduler().runAtFixedRate(plugin, scheduledTask -> task.run(), delay, period);
+        } else {
+            plugin.getServer().getScheduler().runTaskTimer(plugin, task, delay, period);
+        }
     }
 
     /**
@@ -425,8 +626,13 @@ public final class SchedulerManager {
      * @param supplier cálculo
      * @param delay ticks de espera
      */
-    public void runLater(Supplier<?> ignored, long delay) {
-        runGlobal(ignored::get);
+    public void runLater(Supplier<?> supplier, long delay) {
+        Objects.requireNonNull(supplier, "supplier");
+        if (regionized) {
+            paperGlobalScheduler().runDelayed(plugin, scheduledTask -> supplier.get(), delay);
+        } else {
+            plugin.getServer().getScheduler().runTaskLater(plugin, supplier::get, delay);
+        }
     }
 }
 "#;
@@ -481,7 +687,10 @@ public final class FoliaScheduler {
      * @param retired tarea de respaldo si la entidad se retira
      */
     public void forEntity(Entity entity, Runnable task, Runnable retired) {
-        entity.getScheduler().run(plugin, task, retired);
+        Objects.requireNonNull(entity, "entity");
+        Objects.requireNonNull(task, "task");
+        Objects.requireNonNull(retired, "retired");
+        entity.getScheduler().run(plugin, scheduledTask -> task.run(), retired);
     }
 
     /**
@@ -491,7 +700,8 @@ public final class FoliaScheduler {
      * @param delay ticks de retardo
      */
     public void globalLater(Runnable task, long delay) {
-        plugin.getServer().getGlobalRegionScheduler().runDelayed(plugin, task, delay);
+        Objects.requireNonNull(task, "task");
+        plugin.getServer().getGlobalRegionScheduler().runDelayed(plugin, scheduledTask -> task.run(), delay);
     }
 }
 "#;
@@ -607,8 +817,13 @@ public final class UpdateChecker {
 "#;
 
 pub fn project_files(ctx: &ProjectContext) -> Vec<TemplateFile> {
-    let pkg_path = format!("src/main/java/{}", ctx.package_path);
-    let test_pkg_path = format!("src/test/java/{}", ctx.package_path);
+    let module_path = if ctx.multi_module {
+        "modules/plugin/"
+    } else {
+        ""
+    };
+    let pkg_path = format!("{module_path}src/main/java/{}", ctx.package_path);
+    let test_pkg_path = format!("{module_path}src/test/java/{}", ctx.package_path);
     let mut files: Vec<TemplateFile> = Vec::new();
 
     // --- build ---
@@ -617,9 +832,43 @@ pub fn project_files(ctx: &ProjectContext) -> Vec<TemplateFile> {
     files.push(conditional(
         "build.gradle.kts",
         BUILD_GRADLE,
-        "build_system == \"gradle_kotlin_dsl\"",
+        "!multi_module && build_system == \"gradle_kotlin_dsl\"",
     ));
-    files.push(conditional("pom.xml", POM_XML, "build_system == \"maven\""));
+    files.push(conditional(
+        "pom.xml",
+        POM_XML,
+        "!multi_module && build_system == \"maven\"",
+    ));
+    files.push(conditional(
+        "build.gradle.kts",
+        MULTI_MODULE_ROOT_BUILD_GRADLE,
+        "multi_module && build_system == \"gradle_kotlin_dsl\"",
+    ));
+    files.push(conditional(
+        "pom.xml",
+        MULTI_MODULE_ROOT_POM,
+        "multi_module && build_system == \"maven\"",
+    ));
+    files.push(conditional(
+        "modules/api/build.gradle.kts",
+        MULTI_MODULE_API_GRADLE,
+        "multi_module && build_system == \"gradle_kotlin_dsl\"",
+    ));
+    files.push(conditional(
+        "modules/plugin/build.gradle.kts",
+        MULTI_MODULE_PLUGIN_GRADLE,
+        "multi_module && build_system == \"gradle_kotlin_dsl\"",
+    ));
+    files.push(conditional(
+        "modules/api/pom.xml",
+        MULTI_MODULE_API_POM,
+        "multi_module && build_system == \"maven\"",
+    ));
+    files.push(conditional(
+        "modules/plugin/pom.xml",
+        MULTI_MODULE_PLUGIN_POM,
+        "multi_module && build_system == \"maven\"",
+    ));
     files.push(conditional(
         "gradlew",
         GRADLEW,
@@ -728,21 +977,31 @@ pub fn project_files(ctx: &ProjectContext) -> Vec<TemplateFile> {
     }
 
     // --- recursos ---
-    files.push(conditional(
-        "src/main/resources/paper-plugin.yml",
-        PAPER_PLUGIN_YML,
-        "platform_is_paper_family",
-    ));
-    files.push(conditional(
-        "src/main/resources/plugin.yml",
+    files.push(file(
+        &format!("{module_path}src/main/resources/plugin.yml"),
         SPIGOT_PLUGIN_YML,
-        "platform_is_paper_family == false",
     ));
-    files.push(file("src/main/resources/config.yml", CONFIG_YML));
+    files.push(file(
+        &format!("{module_path}src/main/resources/config.yml"),
+        CONFIG_YML,
+    ));
     files.push(conditional(
-        "src/main/resources/messages.yml",
+        &format!("{module_path}src/main/resources/messages.yml"),
         MESSAGES_YML,
         "components.message_manager",
+    ));
+    files.push(conditional(
+        "docs/NMS.md",
+        NMS_GUIDE,
+        "depends_on_paperweight",
+    ));
+    files.push(conditional(
+        &format!(
+            "modules/api/src/main/java/{}/{{{{main_class}}}}Api.java",
+            ctx.package_path
+        ),
+        MODULE_API_JAVA,
+        "multi_module",
     ));
 
     // --- tests ---
@@ -772,6 +1031,9 @@ const SETTINGS_GRADLE: &str = r#"pluginManagement {
     repositories {
         gradlePluginPortal()
         mavenCentral()
+        {{#if depends_on_paperweight}}
+        maven("https://repo.papermc.io/repository/maven-public/")
+        {{/if}}
     }
 }
 
@@ -797,6 +1059,11 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "{{artifact}}"
+{{#if multi_module}}
+include("api", "plugin")
+project(":api").projectDir = file("modules/api")
+project(":plugin").projectDir = file("modules/plugin")
+{{/if}}
 "#;
 
 const GRADLE_PROPERTIES: &str = r#"org.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8
@@ -810,7 +1077,7 @@ const BUILD_GRADLE: &str = r#"plugins {
     java
 
     {{#if depends_on_paperweight}}
-    id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
+    id("io.papermc.paperweight.userdev") version "{{paperweight_plugin_version}}"
     {{/if}}
     {{#if shading}}
     id("com.gradleup.shadow") version "9.6.1"
@@ -831,7 +1098,9 @@ repositories {
 }
 
 dependencies {
+    {{#unless depends_on_paperweight}}
     compileOnly("{{api_artifact.gav}}")
+    {{/unless}}
 
     testImplementation(platform("org.junit:junit-bom:5.14.5"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -847,7 +1116,7 @@ dependencies {
 
 {{#if depends_on_paperweight}}
 paperweight {
-    paperDevBundle("{{api_artifact.version}}")
+    paperDevBundle("{{paper_dev_bundle_version}}")
 }
 {{/if}}
 
@@ -895,6 +1164,134 @@ tasks.shadowJar {
     relocate("org.bstats", "{{relocation_prefix}}.org.bstats")
     relocate("redis.clients", "{{relocation_prefix}}.redis.clients")
     {{/if}}
+}
+{{/if}}
+{{#if paperweight_reobf}}
+tasks.assemble {
+    dependsOn(tasks.reobfJar)
+}
+{{/if}}
+"#;
+
+const MULTI_MODULE_ROOT_BUILD_GRADLE: &str = r#"plugins {
+    base
+}
+
+group = project.property("group") as String
+version = project.property("version") as String
+
+subprojects {
+    group = rootProject.group
+    version = rootProject.version
+}
+"#;
+
+const MULTI_MODULE_API_GRADLE: &str = r#"plugins {
+    `java-library`
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of({{java_version}})
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+    options.release = {{java_version}}
+}
+"#;
+
+const MULTI_MODULE_PLUGIN_GRADLE: &str = r#"plugins {
+    java
+    {{#if depends_on_paperweight}}
+    id("io.papermc.paperweight.userdev") version "{{paperweight_plugin_version}}"
+    {{/if}}
+    {{#if shading}}
+    id("com.gradleup.shadow") version "9.6.1"
+    {{/if}}
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of({{java_version}})
+    }
+}
+
+dependencies {
+    implementation(project(":api"))
+    {{#if depends_on_paperweight}}
+    {{else}}
+    compileOnly("{{api_artifact.gav}}")
+    {{/if}}
+
+    testImplementation(platform("org.junit:junit-bom:5.14.5"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    {{#each libraries}}
+    compileOnly("{{this.gav}}")
+    {{#if this.annotation_processor}}
+    annotationProcessor("{{this.gav}}")
+    {{/if}}
+    {{/each}}
+}
+
+tasks {
+    processResources {
+        val props = mapOf(
+            "name" to "{{name}}",
+            "version" to project.version,
+            "description" to "{{description}}",
+            "apiVersion" to "{{minecraft_version}}",
+            "authors" to "{{#each authors}}{{this}} {{/each}}"
+        )
+        inputs.properties(props)
+        filteringCharset = "UTF-8"
+        filesMatching("**/*.yml") {
+            expand(props)
+        }
+    }
+
+    compileJava {
+        options.encoding = "UTF-8"
+        options.release = {{java_version}}
+    }
+
+    test {
+        useJUnitPlatform()
+    }
+
+    withType<Jar> {
+        archiveBaseName.set(rootProject.name)
+    }
+}
+
+tasks.jar {
+    dependsOn(":api:classes")
+    from(project(":api").layout.buildDirectory.dir("classes/java/main"))
+    from(project(":api").layout.buildDirectory.dir("resources/main"))
+}
+
+{{#if depends_on_paperweight}}
+paperweight {
+    paperDevBundle("{{paper_dev_bundle_version}}")
+}
+{{/if}}
+
+{{#if shading}}
+tasks.shadowJar {
+    archiveClassifier = ""
+    {{#if relocation}}
+    relocate("org.bstats", "{{relocation_prefix}}.org.bstats")
+    relocate("redis.clients", "{{relocation_prefix}}.redis.clients")
+    {{/if}}
+}
+{{/if}}
+
+{{#if paperweight_reobf}}
+tasks.assemble {
+    dependsOn(tasks.reobfJar)
 }
 {{/if}}
 "#;
@@ -1015,6 +1412,162 @@ const POM_XML: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
 </project>
 "#;
 
+const MULTI_MODULE_ROOT_POM: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>{{group}}</groupId>
+  <artifactId>{{artifact}}</artifactId>
+  <version>{{version}}</version>
+  <packaging>pom</packaging>
+  <name>{{name}}</name>
+  <modules>
+    <module>modules/api</module>
+    <module>modules/plugin</module>
+  </modules>
+  <properties>
+    <java.version>{{java_version}}</java.version>
+    <maven.compiler.release>{{java_version}}</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <repositories>
+    <repository><id>{{api_repository.name}}</id><url>{{api_repository.url}}</url></repository>
+    {{#each repositories}}
+    <repository><id>{{this.name}}</id><url>{{this.url}}</url></repository>
+    {{/each}}
+    {{#if jitpack_required}}
+    <repository><id>jitpack</id><url>https://jitpack.io</url></repository>
+    {{/if}}
+  </repositories>
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.15.0</version>
+          <configuration>
+            <release>${maven.compiler.release}</release>
+            <encoding>${project.build.sourceEncoding}</encoding>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.6.1</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
+"#;
+
+const MULTI_MODULE_API_POM: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>{{group}}</groupId>
+    <artifactId>{{artifact}}</artifactId>
+    <version>{{version}}</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+  <artifactId>{{artifact}}-api</artifactId>
+  <name>{{name}} API</name>
+</project>
+"#;
+
+const MULTI_MODULE_PLUGIN_POM: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>{{group}}</groupId>
+    <artifactId>{{artifact}}</artifactId>
+    <version>{{version}}</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+  <artifactId>{{artifact}}-plugin</artifactId>
+  <name>{{name}} Plugin</name>
+  <dependencies>
+    <dependency>
+      <groupId>{{group}}</groupId>
+      <artifactId>{{artifact}}-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>{{api_artifact.group}}</groupId>
+      <artifactId>{{api_artifact.artifact}}</artifactId>
+      <version>{{api_artifact.version}}</version>
+      <scope>provided</scope>
+    </dependency>
+    {{#each libraries}}
+    <dependency>
+      <groupId>{{this.group}}</groupId>
+      <artifactId>{{this.artifact}}</artifactId>
+      <version>{{this.version}}</version>
+      <scope>provided</scope>
+    </dependency>
+    {{/each}}
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.14.5</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <annotationProcessorPaths>
+            {{#each libraries}}
+            {{#if this.annotation_processor}}
+            <path>
+              <groupId>{{this.group}}</groupId>
+              <artifactId>{{this.artifact}}</artifactId>
+              <version>{{this.version}}</version>
+            </path>
+            {{/if}}
+            {{/each}}
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.6.2</version>
+        <executions>
+          <execution><phase>package</phase><goals><goal>shade</goal></goals></execution>
+        </executions>
+        {{#if relocation}}
+        <configuration>
+          <relocations>
+            <relocation>
+              <pattern>org.bstats</pattern>
+              <shadedPattern>{{relocation_prefix}}.org.bstats</shadedPattern>
+            </relocation>
+          </relocations>
+        </configuration>
+        {{/if}}
+      </plugin>
+    </plugins>
+    <resources>
+      <resource><directory>src/main/resources</directory><filtering>true</filtering></resource>
+    </resources>
+  </build>
+</project>
+"#;
+
 const GRADLEW: &str = r#"#!/bin/sh
 # Wrapper mínimo: delega en el Gradle instalado o en el gestionado por VibeMC.
 # Para obtener el wrapper oficial:  gradle wrapper --gradle-version {{gradle_version}}
@@ -1058,28 +1611,6 @@ Thumbs.db
 *.local.properties
 "#;
 
-const PAPER_PLUGIN_YML: &str = r#"name: {{name}}
-version: '{{version}}'
-description: '{{description}}'
-main: {{main_class_fqn}}
-api-version: '{{minecraft_version}}'
-{{#if website}}
-website: {{website}}
-{{/if}}
-{{#if authors}}
-authors: [{{#each authors}}'{{this}}'{{#unless @last}}, {{/unless}}{{/each}}]
-{{/if}}
-{{#if libraries_flags.placeholderapi}}
-dependencies:
-  server:
-    PlaceholderAPI:
-      load: OMIT
-      required: false
-      join-classpath: false
-{{/if}}
-load: POSTWORLD
-"#;
-
 const SPIGOT_PLUGIN_YML: &str = r#"name: {{name}}
 version: {{version}}
 description: {{description}}
@@ -1088,24 +1619,31 @@ api-version: {{minecraft_version}}
 {{#if authors}}
 authors: [{{#each authors}}'{{this}}'{{#unless @last}}, {{/unless}}{{/each}}]
 {{/if}}
+{{#if libraries_flags.placeholderapi}}
+softdepend: [PlaceholderAPI]
+{{/if}}
 {{#if components.command_system}}
 commands:
   {{artifact}}:
     description: Comando principal de {{name}}
     usage: /{{artifact}} <subcomando>
     permission: {{artifact}}.use
-{{#if libraries_flags.placeholderapi}}
-    softdepends: [PlaceholderAPI]
-{{/if}}
 {{/if}}
 permissions:
   {{artifact}}.use:
     description: Permite usar los comandos de {{name}}
     default: true
+{{#if components.command_system}}
+  {{artifact}}.admin:
+    description: Permite administrar {{name}}
+    default: op
+{{/if}}
 {{#if components.database_manager}}
+{{#unless components.command_system}}
   {{artifact}}.admin:
     description: Administración de {{name}}
     default: op
+{{/unless}}
 {{/if}}
 "#;
 
@@ -1195,12 +1733,28 @@ generado con **VibeMC**.
 
 El `.jar` se genera en `{{output_directory}}/`.
 
+{{#if components.command_system}}
+## Comandos
+
+- `/{{artifact}} help` muestra los subcomandos disponibles.
+- `/{{artifact}} reload` recarga `config.yml`; requiere `{{artifact}}.admin`
+  (operadores por defecto).
+- Los subcomandos admiten permisos y autocompletado desde `CommandManager`.
+
+{{/if}}
 ## Estructura
 
 ```
+{{#if multi_module}}
+modules/api/src/main/java      contrato público del plugin
+modules/plugin/src/main/java   implementación del plugin
+modules/plugin/src/main/resources descriptores y configuración
+modules/plugin/src/test/java pruebas
+{{else}}
 src/main/java     código fuente
 src/main/resources descriptores y configuración
 src/test/java      pruebas
+{{/if}}
 ```
 
 ## Credenciales
@@ -1234,7 +1788,10 @@ Toda la configuración vive en `plugins/{{artifact}}/`:
 
 {{#if components.command_system}}
 El comando principal es `/{{artifact}}`. Los subcomandos se registran en
-`CommandManager`.
+`CommandManager`; ya están incluidos `/{{artifact}} help` y
+`/{{artifact}} reload`. La recarga requiere el permiso
+`{{artifact}}.admin` (operadores por defecto). El autocompletado oculta los
+subcomandos para los que el emisor no tiene permiso.
 {{else}}
 Este proyecto no incluye sistema de comandos.
 {{/if}}

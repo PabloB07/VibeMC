@@ -68,7 +68,7 @@ fn build_program(system: BuildSystem) -> (String, Vec<&'static str>, PathBuf) {
         BuildSystem::Gradle => (
             std::env::var("VIBEMC_GRADLE").unwrap_or_else(|_| "gradle".to_owned()),
             vec!["--no-daemon", "build", "--stacktrace"],
-            PathBuf::from("build/libs"),
+            PathBuf::from("build"),
         ),
         BuildSystem::Maven => (
             std::env::var("VIBEMC_MAVEN").unwrap_or_else(|_| "mvn".to_owned()),
@@ -165,32 +165,85 @@ fn wait_with_timeout(child: &mut Child) -> Result<ExitStatus, BuildError> {
     }
 }
 
-fn jar_candidates(output_dir: &Path) -> Result<Vec<PathBuf>, BuildError> {
-    let entries = fs::read_dir(output_dir).map_err(|error| {
-        if error.kind() == io::ErrorKind::NotFound {
-            BuildError::JarNotFound(output_dir.to_path_buf())
+fn project_jar_candidates(project: &Path, system: BuildSystem) -> Result<Vec<PathBuf>, BuildError> {
+    let output_roots = match system {
+        BuildSystem::Gradle => [project.join("build"), project.join("modules/plugin/build")],
+        BuildSystem::Maven => [
+            project.join("target"),
+            project.join("modules/plugin/target"),
+        ],
+    };
+    let mut jars = Vec::new();
+    for output_root in output_roots {
+        match fs::symlink_metadata(&output_root) {
+            Ok(metadata) if metadata.file_type().is_dir() => {
+                collect_jar_candidates(&output_root, 0, &mut jars)?;
+            }
+            Ok(_) => continue,
+            Err(error) if error.kind() == io::ErrorKind::NotFound => continue,
+            Err(error) => return Err(BuildError::Io(error)),
+        }
+    }
+    sort_jar_candidates(&mut jars);
+    if jars.is_empty() {
+        let expected = match system {
+            BuildSystem::Gradle => project.join("build"),
+            BuildSystem::Maven => project.join("target"),
+        };
+        return Err(BuildError::JarNotFound(expected));
+    }
+    Ok(jars)
+}
+
+fn sort_jar_candidates(jars: &mut [PathBuf]) {
+    jars.sort_by_key(|path| {
+        let name = path.file_name().and_then(OsStr::to_str).unwrap_or_default();
+        if name.ends_with("-reobf.jar") {
+            0
+        } else if name.ends_with("-dev.jar") {
+            2
+        } else {
+            1
+        }
+    });
+}
+
+fn collect_jar_candidates(
+    directory: &Path,
+    depth: usize,
+    jars: &mut Vec<PathBuf>,
+) -> Result<(), BuildError> {
+    let entries = fs::read_dir(directory).map_err(|error| {
+        if error.kind() == io::ErrorKind::NotFound && depth == 0 {
+            BuildError::JarNotFound(directory.to_path_buf())
         } else {
             BuildError::Io(error)
         }
     })?;
-    let mut jars = Vec::new();
     for entry in entries {
-        let path = entry?.path();
-        let is_candidate = path.extension() == Some(OsStr::new("jar"))
-            && path
-                .file_name()
-                .and_then(OsStr::to_str)
-                .map(|name| !name.ends_with("-sources.jar") && !name.ends_with("-javadoc.jar"))
-                .unwrap_or(false);
-        if is_candidate {
+        let entry = entry?;
+        let file_type = entry.file_type()?;
+        let path = entry.path();
+        if file_type.is_dir() && depth < 8 {
+            collect_jar_candidates(&path, depth + 1, jars)?;
+        } else if file_type.is_file() && is_plugin_jar_candidate(&path) {
             jars.push(path);
         }
     }
-    jars.sort();
-    if jars.is_empty() {
-        return Err(BuildError::JarNotFound(output_dir.to_path_buf()));
-    }
-    Ok(jars)
+    Ok(())
+}
+
+fn is_plugin_jar_candidate(path: &Path) -> bool {
+    path.extension() == Some(OsStr::new("jar"))
+        && path
+            .file_name()
+            .and_then(OsStr::to_str)
+            .map(|name| {
+                !name.starts_with("original-")
+                    && !name.ends_with("-sources.jar")
+                    && !name.ends_with("-javadoc.jar")
+            })
+            .unwrap_or(false)
 }
 
 fn verify_jar(jar: &Path) -> Result<(), BuildError> {
@@ -257,7 +310,7 @@ pub fn build_project(project: &Path) -> Result<BuildReport, BuildError> {
     }
 
     let output_dir = project.join(output_dir);
-    let jars = jar_candidates(&output_dir)?;
+    let jars = project_jar_candidates(project, system)?;
     let mut verified_jar = None;
     let mut verification_error = None;
     for candidate in jars {
@@ -359,13 +412,49 @@ mod tests {
 
     #[test]
     fn ignores_source_and_javadoc_archives() {
-        let output = TempDir::new().unwrap();
-        fs::write(output.path().join("plugin-sources.jar"), []).unwrap();
-        fs::write(output.path().join("plugin-javadoc.jar"), []).unwrap();
-        fs::write(output.path().join("plugin.jar"), []).unwrap();
+        let project = TempDir::new().unwrap();
+        let output = project.path().join("build/libs");
+        fs::create_dir_all(&output).unwrap();
+        fs::write(output.join("plugin-sources.jar"), []).unwrap();
+        fs::write(output.join("plugin-javadoc.jar"), []).unwrap();
+        fs::write(output.join("plugin.jar"), []).unwrap();
         assert_eq!(
-            jar_candidates(output.path()).unwrap(),
-            vec![output.path().join("plugin.jar")]
+            project_jar_candidates(project.path(), BuildSystem::Gradle).unwrap(),
+            vec![output.join("plugin.jar")]
+        );
+    }
+
+    #[test]
+    fn finds_plugin_jars_in_nested_modules_and_prioritizes_reobfuscated_output() {
+        let output = TempDir::new().unwrap();
+        let api = output.path().join("modules/api/build/libs");
+        let plugin = output.path().join("modules/plugin/build/libs");
+        fs::create_dir_all(&api).unwrap();
+        fs::create_dir_all(&plugin).unwrap();
+        fs::write(api.join("api-1.0.jar"), []).unwrap();
+        fs::write(plugin.join("plugin-1.0.jar"), []).unwrap();
+        fs::write(plugin.join("plugin-1.0-dev.jar"), []).unwrap();
+        fs::write(plugin.join("plugin-1.0-reobf.jar"), []).unwrap();
+
+        let jars = project_jar_candidates(output.path(), BuildSystem::Gradle).unwrap();
+        assert_eq!(
+            jars[0],
+            plugin.join("plugin-1.0-reobf.jar"),
+            "Paperweight reobfuscated output should be considered first"
+        );
+        assert_eq!(jars.len(), 3);
+    }
+
+    #[test]
+    fn searches_the_plugin_module_output_directory() {
+        let project = TempDir::new().unwrap();
+        let plugin_output = project.path().join("modules/plugin/build/libs");
+        fs::create_dir_all(&plugin_output).unwrap();
+        fs::write(plugin_output.join("plugin-1.0.jar"), []).unwrap();
+
+        assert_eq!(
+            project_jar_candidates(project.path(), BuildSystem::Gradle).unwrap(),
+            vec![plugin_output.join("plugin-1.0.jar")]
         );
     }
 }

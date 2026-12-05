@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    name: Rust workspace tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine/rust -> engine/rust/target
+      - name: Test Rust workspace
+        run: cargo test --manifest-path engine/rust/Cargo.toml --workspace --locked
+
+  desktop:
+    name: Desktop tests, contract, lint, and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine/rust -> engine/rust/target
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - name: Install desktop dependencies
+        working-directory: apps/desktop
+        run: npm ci --no-audit --no-fund
+      - name: Build engine for desktop contract
+        run: cargo build --manifest-path engine/rust/Cargo.toml --locked -p vibemc
+      - name: Run desktop tests
+        working-directory: apps/desktop
+        run: npm test
+      - name: Check engine contract
+        working-directory: apps/desktop
+        run: npm run test:engine-contract
+      - name: Lint desktop
+        working-directory: apps/desktop
+        run: npm run lint
+      - name: Build desktop
+        working-directory: apps/desktop
+        run: npm run build
+
+  generated-project-build:
+    name: Generated ${{ matrix.build_system }} Paper/Folia projects
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        build_system: [gradle, maven]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine/rust -> engine/rust/target
+          shared-key: e2e-${{ matrix.build_system }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cache Maven dependencies
+        if: matrix.build_system == 'maven'
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('generator/compatibility/dependencies.json', 'generator/compatibility/registry.json', 'examples/sky-wars.maven.json') }}
+          restore-keys: |
+            maven-${{ runner.os }}-
+      - name: Cache VibeMC Gradle distribution
+        if: matrix.build_system == 'gradle'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/vibemc/gradle-9.9.3
+          key: vibemc-gradle-9.9.3-${{ runner.os }}
+      - name: Install verified Gradle
+        if: matrix.build_system == 'gradle'
+        run: |
+          bash scripts/install-toolchains.sh
+          echo "$HOME/.cache/vibemc/gradle-9.9.3/bin" >> "$GITHUB_PATH"
+      - name: Cache Gradle dependencies
+        if: matrix.build_system == 'gradle'
+        uses: gradle/actions/setup-gradle@v4
+      - name: Confirm Maven is available
+        if: matrix.build_system == 'maven'
+        run: mvn --batch-mode --version
+      - name: Build engine CLI for compatibility validation
+        run: cargo build --manifest-path engine/rust/Cargo.toml --locked -p vibemc
+      - name: Validate registry skips and build generated projects
+        env:
+          BUILD_SYSTEM: ${{ matrix.build_system }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.ci/tmp"
+          trap 'rm -rf "$GITHUB_WORKSPACE/.ci"' EXIT
+          node .github/scripts/check-platform-compatibility.mjs "$BUILD_SYSTEM"
+          for platform in paper folia; do
+            node .github/scripts/prepare-smoke-config.mjs "$platform" "$BUILD_SYSTEM"
+            TMPDIR="$GITHUB_WORKSPACE/.ci/tmp" \
+              bash scripts/e2e-build.sh ".ci/${platform}-${BUILD_SYSTEM}.json"
+          done

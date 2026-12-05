@@ -17,6 +17,8 @@ pub enum GenerateError {
     VersionUnknown { minecraft: String },
     #[error("falta la coordenada Maven de la API del servidor; no se puede generar una dependencia inventada")]
     MissingApiArtifact,
+    #[error("la release seleccionada no tiene un dev bundle NMS verificado")]
+    MissingNmsBundle,
     #[error("la coordenada {gav} no está verificada")]
     ApiArtifactUnresolved { gav: String },
     #[error("librerías sin coordenada verificada: {ids:?}")]

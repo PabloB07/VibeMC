@@ -1,7 +1,7 @@
 //! Validación de compatibilidad de un `ProjectConfig` contra el registro.
 
 use super::registry::{CompatibilityRegistry, SupportStatus};
-use vibemc_config::{Architecture, Finding, ProjectConfig, Report, Severity};
+use vibemc_config::{Finding, ProjectConfig, Report, Severity};
 
 /// Comprueba un proyecto contra el registro. Errores = el proyecto no debe
 /// generarse; warnings = se puede generar pero la UI debe avisar.
@@ -43,8 +43,9 @@ pub fn check_compatibility(config: &ProjectConfig, registry: &CompatibilityRegis
         return report;
     };
 
-    // 3. Java mínimo verificado
-    match release.java_minimum {
+    // 3. Java mínimo verificado o inferido desde el requisito de Minecraft
+    let java_minimum = release.java_minimum.or(release.java_minimum_inferred);
+    match java_minimum {
         None => report.findings.push((
             Severity::Error,
             Finding {
@@ -58,6 +59,26 @@ pub fn check_compatibility(config: &ProjectConfig, registry: &CompatibilityRegis
             },
         )),
         Some(min) => {
+            if release.java_minimum.is_none() {
+                let basis = release
+                    .java_inference_basis
+                    .as_deref()
+                    .unwrap_or("fuente upstream de la misma versión Minecraft");
+                report.findings.push((
+                    Severity::Warning,
+                    Finding {
+                        code: "java_minimum_inferred".to_owned(),
+                        field: "minecraft_version".to_owned(),
+                        message: format!(
+                            "el mínimo Java {} para {} {} se infiere desde {}; la plataforma no publica ese dato",
+                            min,
+                            config.platform.id(),
+                            config.minecraft_version,
+                            basis
+                        ),
+                    },
+                ));
+            }
             if config.build.java_version.major() < min {
                 report.findings.push((
                     Severity::Error,
@@ -140,10 +161,7 @@ pub fn check_compatibility(config: &ProjectConfig, registry: &CompatibilityRegis
     }
 
     // 6. NMS solo si el registro lo permite
-    if matches!(
-        config.architecture,
-        Architecture::Nms | Architecture::HybridApiNms
-    ) {
+    if config.architecture.uses_nms() {
         let nms_available = release
             .nms_dev_bundle
             .as_ref()

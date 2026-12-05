@@ -45,6 +45,7 @@ pub struct ProjectContext {
     pub java_version: u8,
     pub java_future_acknowledged: bool,
     pub architecture: String,
+    pub multi_module: bool,
     pub components: serde_json::Value,
     pub utils: serde_json::Value,
     pub libraries: Vec<LibraryEntry>,
@@ -63,6 +64,9 @@ pub struct ProjectContext {
     pub verified_at: String,
     pub output_directory: String,
     pub depends_on_paperweight: bool,
+    pub paperweight_plugin_version: String,
+    pub paper_dev_bundle_version: String,
+    pub paperweight_reobf: bool,
     pub jitpack_required: bool,
 }
 
@@ -85,6 +89,10 @@ impl ProjectContext {
         if !api.is_fully_verified() {
             return Err(super::GenerateError::ApiArtifactUnresolved { gav: api.gav() });
         }
+        let paper_dev_bundle_version = api
+            .version
+            .clone()
+            .ok_or_else(|| super::GenerateError::ApiArtifactUnresolved { gav: api.gav() })?;
 
         let (resolved, unresolved) = catalog.resolve(
             &config
@@ -143,17 +151,25 @@ impl ProjectContext {
                 platform: config.platform.id().to_owned(),
             })?;
 
-        let platform_specific = release
-            .nms_dev_bundle
-            .as_ref()
-            .and_then(|v| v.get("plugin"))
-            .and_then(|v| v.as_str())
+        let nms_bundle = release.nms_dev_bundle.as_ref().filter(|bundle| {
+            bundle.get("available").and_then(|value| value.as_bool()) == Some(true)
+        });
+        if config.architecture.uses_nms() && nms_bundle.is_none() {
+            return Err(super::GenerateError::MissingNmsBundle);
+        }
+        let platform_specific = nms_bundle
+            .and_then(|bundle| bundle.get("plugin").and_then(|value| value.as_str()))
             .map(|plugin| {
                 serde_json::json!({
                     "plugin": plugin,
-                    "version": release.nms_dev_bundle.as_ref().and_then(|v| v.get("version")).cloned().unwrap_or(serde_json::Value::Null),
+                    "version": nms_bundle.and_then(|bundle| bundle.get("version")).cloned().unwrap_or(serde_json::Value::Null),
                 })
             });
+        let paperweight_plugin_version = nms_bundle
+            .and_then(|bundle| bundle.get("version"))
+            .and_then(|value| value.as_str())
+            .unwrap_or_default()
+            .to_owned();
 
         let gradle_version = catalog.gradle_version().unwrap_or("9.9.3").to_owned();
 
@@ -226,10 +242,11 @@ impl ProjectContext {
             jitpack_required: libraries
                 .iter()
                 .any(|l| l.repository.as_deref() == Some("https://jitpack.io")),
-            depends_on_paperweight: matches!(
-                config.architecture,
-                vibemc_config::Architecture::Nms | vibemc_config::Architecture::HybridApiNms
-            ),
+            depends_on_paperweight: config.architecture.uses_nms(),
+            paperweight_plugin_version,
+            paper_dev_bundle_version,
+            paperweight_reobf: config.architecture.uses_nms()
+                && !config.minecraft_version.starts_with("26."),
             name: config.name.as_str().to_owned(),
             description: config.description.clone(),
             version: config.version.as_str().to_owned(),
@@ -253,6 +270,7 @@ impl ProjectContext {
                 }
             ),
             architecture: config.architecture.id().to_owned(),
+            multi_module: config.architecture.is_multi_module(),
             components: component_json,
             utils: util_json,
             libraries,
@@ -277,7 +295,16 @@ impl ProjectContext {
             authors: config.authors.clone(),
             website: config.website.clone(),
             verified_at: registry.generated_at.clone(),
-            output_directory: config.build.output_directory.clone(),
+            output_directory: if config.architecture.is_multi_module() {
+                match config.build.system {
+                    vibemc_config::BuildSystem::GradleKotlinDsl => {
+                        "modules/plugin/build/libs".to_owned()
+                    }
+                    vibemc_config::BuildSystem::Maven => "modules/plugin/target".to_owned(),
+                }
+            } else {
+                config.build.output_directory.clone()
+            },
         })
     }
 }

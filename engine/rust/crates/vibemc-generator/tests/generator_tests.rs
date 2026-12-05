@@ -57,7 +57,7 @@ fn generates_a_complete_paper_project() {
         "src/main/java/dev/vibemc/example/skywars/util/VersionUtils.java",
         "src/main/java/dev/vibemc/example/skywars/util/CommandUtils.java",
         "src/test/java/dev/vibemc/example/skywars/util/VersionUtilsTest.java",
-        "src/main/resources/paper-plugin.yml",
+        "src/main/resources/plugin.yml",
         "src/main/resources/config.yml",
         "src/main/resources/messages.yml",
         "src/test/java/dev/vibemc/example/skywars/ProjectSanityTest.java",
@@ -78,7 +78,7 @@ fn generates_a_complete_paper_project() {
         "src/main/java/dev/vibemc/example/skywars/FoliaScheduler.java",
         "src/main/java/dev/vibemc/example/skywars/MetricsReporter.java",
         "src/main/java/dev/vibemc/example/skywars/util/DatabaseUtils.java",
-        "src/main/resources/plugin.yml",
+        "src/main/resources/paper-plugin.yml",
         "pom.xml",
     ] {
         assert!(
@@ -95,9 +95,8 @@ fn generates_a_complete_paper_project() {
         "{settings}"
     );
     assert!(
-        settings.contains(
-            "id(\"org.gradle.toolchains.foojay-resolver-convention\") version \"1.0.0\""
-        ),
+        settings
+            .contains("id(\"org.gradle.toolchains.foojay-resolver-convention\") version \"1.0.0\""),
         "{settings}"
     );
     assert!(
@@ -118,15 +117,17 @@ fn generates_a_complete_paper_project() {
         "sin shading no debe pedir shadow"
     );
 
-    // Descriptor correcto para Paper
+    // Descriptor Bukkit compatible para Paper y Spigot, con comandos registrados.
     let descriptor =
-        std::fs::read_to_string(dir.path().join("src/main/resources/paper-plugin.yml")).unwrap();
+        std::fs::read_to_string(dir.path().join("src/main/resources/plugin.yml")).unwrap();
     assert!(
         descriptor.contains("main: dev.vibemc.example.skywars.SkyWarsPlugin"),
         "{descriptor}"
     );
-    assert!(descriptor.contains("api-version: '1.21.11'"));
+    assert!(descriptor.contains("api-version: 1.21.11"));
     assert!(descriptor.contains("authors: ['VibeMC']"));
+    assert!(descriptor.contains("commands:\n  sky-wars:"));
+    assert!(descriptor.contains("sky-wars.admin:"));
 
     // La clase principal compila semánticamente (paquete + nombre)
     let main = std::fs::read_to_string(
@@ -136,6 +137,8 @@ fn generates_a_complete_paper_project() {
     .unwrap();
     assert!(main.contains("package dev.vibemc.example.skywars;"));
     assert!(main.contains("public final class SkyWarsPlugin extends JavaPlugin"));
+    assert!(main.contains("commandManager.bind(\"sky-wars\")"));
+    assert!(main.contains("commandManager.register(\"reload\", \"sky-wars.admin\""));
     for file in report
         .files
         .iter()
@@ -148,6 +151,72 @@ fn generates_a_complete_paper_project() {
             file.path
         );
     }
+}
+
+#[test]
+fn command_system_is_bound_and_independent_from_message_manager() {
+    let dir = TempDir::new().unwrap();
+    let mut project = config();
+    project.components.message_manager = false;
+    generate(
+        &project,
+        &embedded_registry(),
+        &embedded_catalog(),
+        dir.path(),
+    )
+    .unwrap();
+
+    let command_manager = std::fs::read_to_string(
+        dir.path()
+            .join("src/main/java/dev/vibemc/example/skywars/CommandManager.java"),
+    )
+    .unwrap();
+    assert!(command_manager.contains("implements CommandExecutor, TabCompleter"));
+    assert!(command_manager.contains("CommandSuggester"));
+    assert!(command_manager.contains("sender.hasPermission"));
+    assert!(command_manager.contains("putIfAbsent"));
+    assert!(command_manager.contains("command.setTabCompleter(this)"));
+    assert!(!command_manager.contains("MessageManager"));
+
+    let main = std::fs::read_to_string(
+        dir.path()
+            .join("src/main/java/dev/vibemc/example/skywars/SkyWarsPlugin.java"),
+    )
+    .unwrap();
+    assert!(main.contains("commandManager.bind(\"sky-wars\")"));
+    assert!(main.contains("reloadConfig()"));
+
+    let descriptor =
+        std::fs::read_to_string(dir.path().join("src/main/resources/plugin.yml")).unwrap();
+    assert!(descriptor.contains("sky-wars.admin:"));
+}
+
+#[test]
+fn disabling_the_command_system_removes_command_wiring() {
+    let dir = TempDir::new().unwrap();
+    let mut project = config();
+    project.components.command_system = false;
+    let report = generate(
+        &project,
+        &embedded_registry(),
+        &embedded_catalog(),
+        dir.path(),
+    )
+    .unwrap();
+
+    assert!(!report
+        .files
+        .iter()
+        .any(|file| file.path.ends_with("/CommandManager.java")));
+    let main = std::fs::read_to_string(
+        dir.path()
+            .join("src/main/java/dev/vibemc/example/skywars/SkyWarsPlugin.java"),
+    )
+    .unwrap();
+    assert!(!main.contains("CommandManager"));
+    let descriptor =
+        std::fs::read_to_string(dir.path().join("src/main/resources/plugin.yml")).unwrap();
+    assert!(!descriptor.contains("commands:"));
 }
 
 #[test]
@@ -171,6 +240,25 @@ fn folia_generates_region_scheduler_not_bukkit() {
     assert!(
         scheduler.contains("getGlobalRegionScheduler") && scheduler.contains("RegionScheduler"),
         "el scheduler de Folia debe ser region-aware"
+    );
+    assert!(
+        scheduler.contains("runAtFixedRate")
+            && scheduler.contains("runDelayed")
+            && scheduler.contains("\"Folia\".equalsIgnoreCase")
+            && scheduler.contains("getAsyncScheduler().runNow")
+            && scheduler.contains("scheduledTask -> task.run()"),
+        "las tareas repetitivas y retardadas deben usar los adaptadores de Folia"
+    );
+
+    let folia_scheduler = std::fs::read_to_string(
+        dir.path()
+            .join("src/main/java/dev/vibemc/example/skywars/FoliaScheduler.java"),
+    )
+    .unwrap();
+    assert!(
+        folia_scheduler.contains("run(plugin, scheduledTask -> task.run(), retired)")
+            && folia_scheduler.contains("runDelayed(plugin, scheduledTask -> task.run(), delay)"),
+        "las tareas de entidad y retardadas deben adaptarse a las APIs de Folia"
     );
 }
 
@@ -203,20 +291,19 @@ fn maven_config_generates_pom_not_gradle() {
 }
 
 #[test]
-fn refuses_to_generate_for_unverified_java_minimum() {
+fn generates_with_warning_when_java_minimum_is_inferred() {
     let dir = TempDir::new().unwrap();
     let mut c = config();
-    c.platform = Platform::Spigot; // sin Java verificado en el registro
-    let err = generate(&c, &embedded_registry(), &embedded_catalog(), dir.path()).unwrap_err();
-    let message = err.to_string();
+    c.platform = Platform::Spigot; // el mínimo se infiere desde el registro de Minecraft
+    let report = generate(&c, &embedded_registry(), &embedded_catalog(), dir.path()).unwrap();
     assert!(
-        message.contains("compatibilidad"),
-        "debe bloquear: {message}"
+        report
+            .compatibility
+            .warnings()
+            .any(|finding| finding.code == "java_minimum_inferred"),
+        "debe advertir que el mínimo Java de Spigot se infirió"
     );
-    assert!(
-        !dir.path().join("build.gradle.kts").exists(),
-        "no debe escribir nada si la compatibilidad falla"
-    );
+    assert!(dir.path().join("build.gradle.kts").exists());
 }
 
 #[test]
@@ -238,6 +325,7 @@ fn placeholderapi_uses_verified_coordinate_and_repository() {
     let gradle_dir = TempDir::new().unwrap();
     let mut c = config();
     c.libraries = vec![Library::PlaceholderApi];
+    c.components.placeholder_system = true;
     generate(
         &c,
         &embedded_registry(),
@@ -259,6 +347,19 @@ fn placeholderapi_uses_verified_coordinate_and_repository() {
         build.contains("compileOnly(\"me.clip:placeholderapi:2.12.3\")"),
         "{build}"
     );
+    let placeholder_hook = std::fs::read_to_string(
+        gradle_dir
+            .path()
+            .join("src/main/java/dev/vibemc/example/skywars/PlaceholderHook.java"),
+    )
+    .unwrap();
+    assert!(placeholder_hook.contains("return super.register();"));
+    assert!(!placeholder_hook.contains("return register();"));
+
+    let descriptor =
+        std::fs::read_to_string(gradle_dir.path().join("src/main/resources/plugin.yml")).unwrap();
+    assert!(descriptor.contains("\nsoftdepend: [PlaceholderAPI]\n"));
+    assert!(!descriptor.contains("softdepends:"));
 
     let maven_dir = TempDir::new().unwrap();
     c.build.system = BuildSystem::Maven;
@@ -343,4 +444,140 @@ fn catalog_and_registry_roundtrip_from_disk() {
         .join("../../../../generator/compatibility");
     assert!(DependencyCatalog::load(repo_root.join("dependencies.json")).is_ok());
     assert!(vibemc_compat::CompatibilityRegistry::load(repo_root.join("registry.json")).is_ok());
+}
+
+#[test]
+fn multi_module_gradle_generates_api_and_plugin_modules() {
+    let dir = TempDir::new().unwrap();
+    let mut project = config();
+    project.architecture = Architecture::MultiModule;
+    let report = generate(
+        &project,
+        &embedded_registry(),
+        &embedded_catalog(),
+        dir.path(),
+    )
+    .unwrap();
+    let paths: Vec<&str> = report.files.iter().map(|file| file.path.as_str()).collect();
+
+    for expected in [
+        "settings.gradle.kts",
+        "modules/api/build.gradle.kts",
+        "modules/plugin/build.gradle.kts",
+        "modules/api/src/main/java/dev/vibemc/example/skywars/SkyWarsPluginApi.java",
+        "modules/plugin/src/main/java/dev/vibemc/example/skywars/SkyWarsPlugin.java",
+        "modules/plugin/src/main/resources/plugin.yml",
+    ] {
+        assert!(paths.contains(&expected), "falta {expected}: {paths:?}");
+    }
+    assert!(!paths.contains(&"src/main/resources/plugin.yml"));
+
+    let settings = std::fs::read_to_string(dir.path().join("settings.gradle.kts")).unwrap();
+    assert!(settings.contains("include(\"api\", \"plugin\")"));
+    let plugin_build =
+        std::fs::read_to_string(dir.path().join("modules/plugin/build.gradle.kts")).unwrap();
+    assert!(plugin_build.contains("implementation(project(\":api\"))"));
+    assert!(
+        plugin_build.contains("compileOnly(\"io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT\")")
+    );
+    assert!(plugin_build.contains("from(project(\":api\").layout.buildDirectory"));
+    let main = std::fs::read_to_string(
+        dir.path()
+            .join("modules/plugin/src/main/java/dev/vibemc/example/skywars/SkyWarsPlugin.java"),
+    )
+    .unwrap();
+    assert!(main.contains("implements SkyWarsPluginApi"));
+    assert!(main.contains("public void reload()"));
+}
+
+#[test]
+fn multi_module_maven_generates_a_reactor_that_bundles_the_api() {
+    let dir = TempDir::new().unwrap();
+    let mut project = config();
+    project.architecture = Architecture::MultiModule;
+    project.build.system = BuildSystem::Maven;
+    let report = generate(
+        &project,
+        &embedded_registry(),
+        &embedded_catalog(),
+        dir.path(),
+    )
+    .unwrap();
+    let paths: Vec<&str> = report.files.iter().map(|file| file.path.as_str()).collect();
+    assert!(paths.contains(&"pom.xml"));
+    assert!(paths.contains(&"modules/api/pom.xml"));
+    assert!(paths.contains(&"modules/plugin/pom.xml"));
+    assert!(paths.contains(&"modules/plugin/src/main/resources/plugin.yml"));
+    assert!(!paths.contains(&"modules/plugin/build.gradle.kts"));
+
+    let root_pom = std::fs::read_to_string(dir.path().join("pom.xml")).unwrap();
+    assert!(root_pom.contains("<packaging>pom</packaging>"));
+    assert!(root_pom.contains("<module>modules/api</module>"));
+    let plugin_pom = std::fs::read_to_string(dir.path().join("modules/plugin/pom.xml")).unwrap();
+    assert!(plugin_pom.contains("<artifactId>sky-wars-api</artifactId>"));
+    assert!(plugin_pom.contains("<artifactId>maven-shade-plugin</artifactId>"));
+    assert!(plugin_pom.contains("<artifactId>paper-api</artifactId>"));
+}
+
+#[test]
+fn nms_projects_use_the_verified_paperweight_bundle_and_mapping_rules() {
+    let legacy_dir = TempDir::new().unwrap();
+    let mut legacy = config();
+    legacy.architecture = Architecture::Nms;
+    generate(
+        &legacy,
+        &embedded_registry(),
+        &embedded_catalog(),
+        legacy_dir.path(),
+    )
+    .unwrap();
+    let legacy_build = std::fs::read_to_string(legacy_dir.path().join("build.gradle.kts")).unwrap();
+    assert!(legacy_build.contains("io.papermc.paperweight.userdev"));
+    assert!(legacy_build.contains("paperDevBundle(\"1.21.11-R0.1-SNAPSHOT\")"));
+    assert!(!legacy_build.contains("compileOnly(\"io.papermc.paper:paper-api"));
+    assert!(legacy_build.contains("dependsOn(tasks.reobfJar)"));
+    assert!(legacy_dir.path().join("docs/NMS.md").exists());
+    let settings = std::fs::read_to_string(legacy_dir.path().join("settings.gradle.kts")).unwrap();
+    assert!(settings.contains("maven(\"https://repo.papermc.io/repository/maven-public/\")"));
+
+    let modern_dir = TempDir::new().unwrap();
+    let mut modern = config();
+    modern.architecture = Architecture::Nms;
+    modern.minecraft_version = "26.3".to_owned();
+    modern.build.java_version = JavaVersion::Java25;
+    generate(
+        &modern,
+        &embedded_registry(),
+        &embedded_catalog(),
+        modern_dir.path(),
+    )
+    .unwrap();
+    let modern_build = std::fs::read_to_string(modern_dir.path().join("build.gradle.kts")).unwrap();
+    assert!(modern_build.contains("paperDevBundle(\"26.3.build.273-stable\")"));
+    assert!(!modern_build.contains("dependsOn(tasks.reobfJar)"));
+    let guide = std::fs::read_to_string(modern_dir.path().join("docs/NMS.md")).unwrap();
+    assert!(guide.contains("no requiere"));
+}
+
+#[test]
+fn multi_module_nms_installs_paperweight_only_in_the_plugin_module() {
+    let dir = TempDir::new().unwrap();
+    let mut project = config();
+    project.architecture = Architecture::MultiModuleNms;
+    generate(
+        &project,
+        &embedded_registry(),
+        &embedded_catalog(),
+        dir.path(),
+    )
+    .unwrap();
+
+    let api_build =
+        std::fs::read_to_string(dir.path().join("modules/api/build.gradle.kts")).unwrap();
+    let plugin_build =
+        std::fs::read_to_string(dir.path().join("modules/plugin/build.gradle.kts")).unwrap();
+    assert!(!api_build.contains("paperweight"));
+    assert!(plugin_build.contains("paperweight"));
+    assert!(plugin_build.contains("paperDevBundle(\"1.21.11-R0.1-SNAPSHOT\")"));
+    assert!(dir.path().join("docs/NMS.md").exists());
 }

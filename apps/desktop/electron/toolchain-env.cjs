@@ -9,27 +9,45 @@ function getToolchainEnvironment({
   platform = process.platform,
   isPackaged = false,
   resourcesPath = '',
+  toolsPath = '',
   env = process.env,
   existsSync = fs.existsSync,
 } = {}) {
   const childEnvironment = { ...env };
-  if (platform !== 'win32' || !isPackaged) return childEnvironment;
+  if (platform !== 'win32') return childEnvironment;
 
-  const gradlePath = path.win32.join(resourcesPath, gradleRelativePath);
-  const mavenPath = path.win32.join(resourcesPath, mavenRelativePath);
-  if (!childEnvironment.VIBEMC_GRADLE && existsSync(gradlePath)) {
-    childEnvironment.VIBEMC_GRADLE = gradlePath;
+  const toolRoots = [
+    toolsPath,
+    isPackaged ? resourcesPath : '',
+  ].filter(Boolean);
+  if (!childEnvironment.VIBEMC_GRADLE) {
+    const gradlePath = toolRoots
+      .map((root) => path.win32.join(root, gradleRelativePath))
+      .find((candidate) => existsSync(candidate));
+    if (gradlePath) childEnvironment.VIBEMC_GRADLE = gradlePath;
   }
-  if (!childEnvironment.VIBEMC_MAVEN && existsSync(mavenPath)) {
-    childEnvironment.VIBEMC_MAVEN = mavenPath;
+  if (!childEnvironment.VIBEMC_MAVEN) {
+    const mavenPath = toolRoots
+      .map((root) => path.win32.join(root, mavenRelativePath))
+      .find((candidate) => existsSync(candidate));
+    if (mavenPath) childEnvironment.VIBEMC_MAVEN = mavenPath;
   }
 
-  const javaHome = childEnvironment.JAVA_HOME || path.win32.join(resourcesPath, javaHomeRelativePath);
-  const jdkLaunchers = ['java.exe', 'javac.exe', 'jar.exe'];
-  const hasJdk = jdkLaunchers.every((launcher) =>
-    existsSync(path.win32.join(javaHome, 'bin', launcher)),
-  );
-  if (hasJdk) {
+  if (!childEnvironment.JAVA_HOME) {
+    const javaHome = toolRoots
+      .map((root) => path.win32.join(root, javaHomeRelativePath))
+      .find((candidate) => ['java.exe', 'javac.exe', 'jar.exe'].every((launcher) =>
+        existsSync(path.win32.join(candidate, 'bin', launcher)),
+      ));
+    if (javaHome) childEnvironment.JAVA_HOME = javaHome;
+  }
+
+  if (childEnvironment.JAVA_HOME) {
+    const javaHome = childEnvironment.JAVA_HOME;
+    const hasJdk = ['java.exe', 'javac.exe', 'jar.exe'].every((launcher) =>
+      existsSync(path.win32.join(javaHome, 'bin', launcher)),
+    );
+    if (!hasJdk) return childEnvironment;
     childEnvironment.JAVA_HOME = javaHome;
     const javaBin = path.win32.join(javaHome, 'bin');
     const pathEntries = (childEnvironment.PATH || '').split(path.win32.delimiter).filter(Boolean);

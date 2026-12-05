@@ -3,8 +3,10 @@
 fuentes oficiales ya descargados en generator/compatibility/sources/.
 
 Regla: solo se emiten datos que provienen de una fuente oficial registrada.
-Si un campo (p. ej. Java mínimo) no se pudo verificar, se emite null y el
-consumidor lo trata como NO COMPATIBLE por defecto (fail-closed).
+Si el mínimo Java propio de un fork no está publicado, se conserva como null y
+se registra por separado una inferencia desde PaperMC para la misma versión
+Minecraft. Esa inferencia se advierte; releases sin ninguna de las dos fuentes
+siguen siendo incompatibles por defecto.
 """
 import json
 import re
@@ -209,6 +211,7 @@ def main() -> int:
         art = [v for v in leaf_all if v.startswith(mc + ".build.")]
         art += [v for v in leaf_all if v == f"{mc}-R0.1-SNAPSHOT"]
         art += [v for v in leaf_all if v == f"{mc}.local-SNAPSHOT"]
+        inferred_java = paper_java.get(mc)
         leaf_releases.append(
             {
                 "minecraft_version": mc,
@@ -216,6 +219,10 @@ def main() -> int:
                 "latest_build": None,
                 "java_minimum": None,  # no verificado desde fuente oficial de versiones/builds
                 "java_source": None,
+                "java_minimum_inferred": inferred_java,
+                "java_inference_basis": "papermc-fill-v3 (misma versión Minecraft; el mínimo no lo publica Leaf)"
+                if inferred_java is not None
+                else None,
                 "support_status": "unknown",
                 "api_artifact": {
                     "group": "cn.dreeam.leaf",
@@ -270,6 +277,25 @@ def main() -> int:
         }
     )
 
+    spigot_releases = []
+    for version in spigot_versions:
+        inferred_java = paper_java.get(version)
+        spigot_releases.append(
+            {
+                "minecraft_version": version,
+                "platform_version": f"{version}-R0.1-SNAPSHOT",
+                "latest_build": None,
+                "java_minimum": None,
+                "java_source": None,
+                "java_minimum_inferred": inferred_java,
+                "java_inference_basis": "papermc-fill-v3 (misma versión Minecraft; el mínimo no lo publica Spigot)"
+                if inferred_java is not None
+                else None,
+                "support_status": "unknown",
+                "api_artifact": {"group": "org.spigotmc", "artifact": "spigot-api", "version": f"{version}-R0.1-SNAPSHOT"},
+                "nms_dev_bundle": {"available": False, "note": "no verificado"},
+            }
+        )
     platforms.append(
         {
             "platform": "spigot",
@@ -277,19 +303,7 @@ def main() -> int:
             "maven_repository": "https://hub.spigotmc.org/nexus/content/repositories/snapshots/",
             "api_artifact": {"group": "org.spigotmc", "artifact": "spigot-api"},
             "uses_paper_api": False,
-            "releases": [
-                {
-                    "minecraft_version": v,
-                    "platform_version": f"{v}-R0.1-SNAPSHOT",
-                    "latest_build": None,
-                    "java_minimum": None,
-                    "java_source": None,
-                    "support_status": "unknown",
-                    "api_artifact": {"group": "org.spigotmc", "artifact": "spigot-api", "version": f"{v}-R0.1-SNAPSHOT"},
-                    "nms_dev_bundle": {"available": False, "note": "no verificado"},
-                }
-                for v in spigot_versions
-            ],
+            "releases": spigot_releases,
         }
     )
 
@@ -298,7 +312,7 @@ def main() -> int:
         "generated_at": TODAY,
         "policy": {
             "unknown_java_is_incompatible": True,
-            "rule": "si java_minimum es null, la versión no se ofrece como compatible y requiere verificación manual",
+            "rule": "si java_minimum y java_minimum_inferred son null, la versión no se ofrece como compatible y requiere verificación manual",
         },
         "sources": [
             {

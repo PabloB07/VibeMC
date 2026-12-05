@@ -51,6 +51,25 @@ export const defaultValues = {
   libraries: [],
 };
 
+export function getMinecraftVersionOptions(registry, platform, javaVersion) {
+  const javaMajor = {
+    java21: 21,
+    java25: 25,
+  }[javaVersion];
+  if (!javaMajor || !Array.isArray(registry?.platforms)) return [];
+
+  const releases = registry.platforms.find((entry) => entry.platform === platform)?.releases || [];
+  return releases.flatMap((release) => {
+    const javaMinimum = release.java_minimum ?? release.java_minimum_inferred;
+    if (!Number.isInteger(javaMinimum) || javaMinimum < 1 || javaMinimum > javaMajor) return [];
+    return [{
+      version: release.minecraft_version,
+      javaMinimum,
+      javaMinimumInferred: release.java_minimum == null,
+    }];
+  });
+}
+
 export const projectSchema = z.object({
   name: z.string().trim()
     .min(1, 'Escribe el nombre del plugin.')
@@ -82,10 +101,15 @@ export const projectSchema = z.object({
     }, 'Usa al menos dos segmentos Java y evita los paquetes reservados del JDK.'),
   authors: z.string().trim().min(1, 'Añade al menos un autor.'),
   website: z.string().trim(),
-  platform: z.enum(['paper', 'folia', 'purpur', 'pufferfish', 'leaf', 'spigot']),
+  platform: z.enum(['paper', 'folia', 'purpur', 'leaf', 'spigot']),
   minecraft_version: z.string().trim().min(1, 'Escribe la versión de Minecraft.'),
   java_version: z.enum(['java21', 'java25']),
-  architecture: z.literal('single_module'),
+  architecture: z.enum([
+    'single_module',
+    'multi_module',
+    'nms',
+    'multi_module_nms',
+  ]),
   build_system: z.enum(['gradle_kotlin_dsl', 'maven']),
   database_driver: z.enum(['none', 'sqlite', 'mysql', 'postgres']),
   cache_backend: z.enum(['none', 'in_memory', 'redis']),

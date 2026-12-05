@@ -169,6 +169,11 @@ mod tests {
         fs::create_dir_all(project.path().join("src/main")).unwrap();
         fs::write(project.path().join("README.md"), "project").unwrap();
         fs::write(
+            project.path().join(".vibemc-project.json"),
+            r#"{"version":1,"projectId":"14703dfa-ec6e-48da-945c-0f5a803b59a9"}"#,
+        )
+        .unwrap();
+        fs::write(
             project.path().join("src/main/Plugin.java"),
             "class Plugin {}",
         )
@@ -176,7 +181,7 @@ mod tests {
         let destination = output.path().join("project.zip");
 
         let report = export_project(project.path(), &destination).unwrap();
-        assert_eq!(report.files, 2);
+        assert_eq!(report.files, 3);
         assert_eq!(report.archive, destination.canonicalize().unwrap());
 
         let file = fs::File::open(&destination).unwrap();
@@ -188,6 +193,7 @@ mod tests {
             .read_to_string(&mut source)
             .unwrap();
         assert_eq!(source, "class Plugin {}");
+        assert!(archive.by_name(".vibemc-project.json").is_ok());
     }
 
     #[test]

@@ -5,16 +5,24 @@ Rust CLI engine and an Electron desktop wizard. It validates project
 configuration and compatibility, generates Java source plus Gradle Kotlin DSL
 or Maven project files, and can build, inspect, and export the resulting
 plugin project.
+Generated projects can include a bound, permission-aware command system with
+help, configuration reload, and tab completion; the optional PlaceholderAPI
+hook is registered safely when that dependency is present.
+The wizard supports single-module and API/plugin multi-module layouts for
+Gradle and Maven, plus Paperweight NMS builds on releases with a verified Paper
+or Folia dev bundle.
 
-The desktop app and engine run locally; cloud accounts, Discord authentication,
-and an AI assistant are not implemented yet. Generated projects are the
-product; VibeMC is not a code editor or IDE.
+The desktop app and engine run locally. The desktop app can optionally sign in
+with GitHub and request reviewable Java code proposals from NVIDIA through the
+VibeMC API; generated projects remain local until the user explicitly applies
+selected proposed files. Generated projects are the product; VibeMC is not a
+code editor or IDE.
 
-The first cloud API foundation is under `apps/api`: it is a separate Axum
-service with versioned liveness/readiness routes and PostgreSQL migrations.
-Authentication, project synchronization, administration, and AI routes are
-not implemented yet. See [apps/api/README.md](./apps/api/README.md) before
-running it.
+The cloud API is under `apps/api`: it is a separate Axum service with versioned
+liveness/readiness routes, GitHub Device Flow authentication, session
+management, and a bounded NVIDIA code-generation endpoint backed by PostgreSQL.
+Project synchronization and administration are not implemented. See
+[apps/api/README.md](./apps/api/README.md) for setup and required secrets.
 
 ## Requirements
 
@@ -47,8 +55,10 @@ npm run dev
 the configuration wizard in a browser without engine actions, use
 `npm run dev:web`. The Electron main process invokes the Rust CLI through a
 fixed IPC allowlist; it does not expose Node.js to the renderer or accept
-arbitrary command arguments. Project build and export actions are available
-for projects generated in the current app session.
+arbitrary command arguments. The desktop app keeps a local project history,
+can reopen generated projects after restart, checks and repairs its Java,
+Gradle, and Maven toolchain on Windows, and streams build output with
+cancellation and log export. Project ZIPs include VibeMC recovery metadata.
 
 On Linux, `npm run package:linux` builds the Rust release binary and creates an
 AppImage. `npm run package:windows` cross-compiles the engine for Windows x64

@@ -1,19 +1,29 @@
-use axum::{extract::State, http::StatusCode, routing::get, Json, Router};
-use serde::Serialize;
-use sqlx::{
-    postgres::{PgConnectOptions, PgPoolOptions},
-    PgPool,
+mod assistant;
+mod auth;
+mod state;
+
+use axum::{
+    extract::State,
+    http::StatusCode,
+    routing::{get, post},
+    Json, Router,
 };
+use serde::Serialize;
+use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
+use state::AppState;
 use std::{env, net::SocketAddr, str::FromStr, time::Duration};
 use thiserror::Error;
 use tokio::net::TcpListener as TokioTcpListener;
-use tower_http::trace::TraceLayer;
+use tower_http::{limit::RequestBodyLimitLayer, trace::TraceLayer};
 use tracing_subscriber::EnvFilter;
 
 struct Settings {
     bind: SocketAddr,
     database: PgConnectOptions,
     max_connections: u32,
+    github_client_id: Option<String>,
+    nvidia_api_key: Option<String>,
+    nvidia_model: String,
 }
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -28,6 +38,8 @@ enum SettingsError {
     InvalidMaxConnections,
     #[error("{0} must contain valid UTF-8")]
     InvalidEnvironmentValue(&'static str),
+    #[error("NVIDIA_MODEL must contain between 1 and 128 characters")]
+    InvalidNvidiaModel,
 }
 
 impl Settings {
@@ -36,14 +48,28 @@ impl Settings {
         let database_url = read_env("DATABASE_URL")?;
         let max_connections =
             read_env("DATABASE_MAX_CONNECTIONS")?.unwrap_or_else(|| "10".to_owned());
+        let github_client_id = read_env("GITHUB_OAUTH_CLIENT_ID")?;
+        let nvidia_api_key = read_env("NVIDIA_API_KEY")?;
+        let nvidia_model =
+            read_env("NVIDIA_MODEL")?.unwrap_or_else(|| "moonshotai/kimi-k3.1-pro".to_owned());
 
-        Self::parse(&bind, database_url.as_deref(), &max_connections)
+        Self::parse(
+            &bind,
+            database_url.as_deref(),
+            &max_connections,
+            github_client_id,
+            nvidia_api_key,
+            nvidia_model,
+        )
     }
 
     fn parse(
         bind: &str,
         database_url: Option<&str>,
         max_connections: &str,
+        github_client_id: Option<String>,
+        nvidia_api_key: Option<String>,
+        nvidia_model: String,
     ) -> Result<Self, SettingsError> {
         let bind = bind
             .parse()
@@ -58,11 +84,17 @@ impl Settings {
             .ok()
             .filter(|value| (1..=100).contains(value))
             .ok_or(SettingsError::InvalidMaxConnections)?;
+        if nvidia_model.trim().is_empty() || nvidia_model.chars().count() > 128 {
+            return Err(SettingsError::InvalidNvidiaModel);
+        }
 
         Ok(Self {
             bind,
             database,
             max_connections,
+            github_client_id: github_client_id.filter(|value| !value.trim().is_empty()),
+            nvidia_api_key: nvidia_api_key.filter(|value| !value.trim().is_empty()),
+            nvidia_model,
         })
     }
 }
@@ -81,11 +113,23 @@ struct StatusResponse {
     version: &'static str,
 }
 
-fn app(pool: PgPool) -> Router {
+fn app(state: AppState) -> Router {
     Router::new()
         .route("/api/v1/health", get(health))
         .route("/api/v1/ready", get(readiness))
-        .with_state(pool)
+        .route(
+            "/api/v1/auth/github/device",
+            post(auth::start_github_device_flow),
+        )
+        .route(
+            "/api/v1/auth/github/poll",
+            post(auth::poll_github_device_flow),
+        )
+        .route("/api/v1/auth/me", get(auth::current_user))
+        .route("/api/v1/auth/logout", post(auth::logout))
+        .route("/api/v1/assistant/generate", post(assistant::generate))
+        .with_state(state)
+        .layer(RequestBodyLimitLayer::new(1024 * 1024))
         .layer(TraceLayer::new_for_http())
 }
 
@@ -96,9 +140,9 @@ async fn health() -> Json<StatusResponse> {
     })
 }
 
-async fn readiness(State(pool): State<PgPool>) -> (StatusCode, Json<StatusResponse>) {
+async fn readiness(State(state): State<AppState>) -> (StatusCode, Json<StatusResponse>) {
     let status = match sqlx::query_scalar::<_, i32>("SELECT 1")
-        .fetch_one(&pool)
+        .fetch_one(&state.pool)
         .await
     {
         Ok(_) => (StatusCode::OK, "ready"),
@@ -134,9 +178,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     sqlx::migrate!("./migrations").run(&pool).await?;
 
+    let http = reqwest::Client::builder()
+        .timeout(Duration::from_secs(90))
+        .user_agent(concat!("VibeMC/", env!("CARGO_PKG_VERSION")))
+        .build()?;
+    let state = AppState {
+        pool,
+        http,
+        github_client_id: settings.github_client_id,
+        nvidia_api_key: settings.nvidia_api_key,
+        nvidia_model: settings.nvidia_model,
+    };
     let listener = TokioTcpListener::bind(settings.bind).await?;
     tracing::info!(address = %listener.local_addr()?, "VibeMC API listening");
-    axum::serve(listener, app(pool)).await?;
+    axum::serve(listener, app(state)).await?;
 
     Ok(())
 }
@@ -148,12 +203,21 @@ mod tests {
         body::{to_bytes, Body},
         http::{Request, StatusCode},
     };
-    use sqlx::postgres::PgPoolOptions;
+    use sqlx::{postgres::PgPoolOptions, PgPool};
     use tower::ServiceExt;
 
     #[test]
     fn settings_require_database_url() {
-        let error = Settings::parse("127.0.0.1:8080", None, "10").err().unwrap();
+        let error = Settings::parse(
+            "127.0.0.1:8080",
+            None,
+            "10",
+            None,
+            None,
+            "test-model".to_owned(),
+        )
+        .err()
+        .unwrap();
         assert_eq!(error, SettingsError::MissingDatabaseUrl);
     }
 
@@ -163,6 +227,9 @@ mod tests {
             "127.0.0.1:8080",
             Some("postgres://vibemc:local@127.0.0.1/vibemc"),
             "0",
+            None,
+            None,
+            "test-model".to_owned(),
         )
         .err()
         .unwrap();
@@ -175,6 +242,9 @@ mod tests {
             "127.0.0.1:8080",
             Some("postgres://vibemc:local@127.0.0.1/vibemc"),
             "101",
+            None,
+            None,
+            "test-model".to_owned(),
         )
         .err()
         .unwrap();
@@ -186,7 +256,7 @@ mod tests {
         let pool = PgPoolOptions::new()
             .connect_lazy("postgres://vibemc:local@127.0.0.1:1/vibemc")
             .unwrap();
-        let response = app(pool)
+        let response = app(test_state(pool))
             .oneshot(
                 Request::builder()
                     .uri("/api/v1/health")
@@ -209,7 +279,7 @@ mod tests {
             .acquire_timeout(Duration::from_millis(100))
             .connect_lazy("postgres://vibemc:local@127.0.0.1:1/vibemc")
             .unwrap();
-        let response = app(pool)
+        let response = app(test_state(pool))
             .oneshot(
                 Request::builder()
                     .uri("/api/v1/ready")
@@ -224,5 +294,15 @@ mod tests {
         let payload: serde_json::Value = serde_json::from_slice(&body).unwrap();
         assert_eq!(payload["status"], "not_ready");
         assert!(payload.get("error").is_none());
+    }
+
+    fn test_state(pool: PgPool) -> AppState {
+        AppState {
+            pool,
+            http: reqwest::Client::new(),
+            github_client_id: None,
+            nvidia_api_key: None,
+            nvidia_model: "test-model".to_owned(),
+        }
     }
 }

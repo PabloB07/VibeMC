@@ -15,7 +15,7 @@
     "build:engine:windows": "rustup target add x86_64-pc-windows-gnu && cargo build --manifest-path ../../engine/rust/Cargo.toml --release --target x86_64-pc-windows-gnu -p vibemc",
     "build": "vite build",
     "lint": "oxlint src electron",
-    "test": "node --test src/lib/projectConfig.test.js electron/toolchain-env.test.cjs",
+    "test": "node --test src/lib/projectConfig.test.js src/lib/projectHistory.test.js src/lib/actionableErrors.test.js electron/api-security.test.cjs electron/toolchain-env.test.cjs electron/project-registry.test.cjs",
     "test:engine-contract": "node scripts/check-engine-config.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "package:linux": "npm run build:engine && npm run build && electron-builder --linux AppImage",
@@ -34,7 +34,9 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",
+    "shadcn": "^4.24.0",
     "tailwindcss": "^3.4.19",
+    "tailwindcss-animate": "^1.0.7",
     "vite": "^8.4.0",
     "wait-on": "^9.5.1",
     "zod": "^4.6.7",
@@ -107,6 +109,10 @@
         {
           "from": "../../engine/rust/target/x86_64-pc-windows-gnu/release/vibemc.exe",
           "to": "engine/vibemc.exe"
+        },
+        {
+          "from": "build/install-toolchains.ps1",
+          "to": "install-toolchains.ps1"
         }
       ]
     },
@@ -119,5 +125,15 @@
       "installerHeaderIcon": "build/icon.ico",
       "include": "build/installer.nsh"
     }
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@radix-ui/react-checkbox": "^1.4.1",
+    "@radix-ui/react-progress": "^1.2.1",
+    "@radix-ui/react-select": "^2.4.1",
+    "@radix-ui/react-slot": "^1.5.0",
+    "@radix-ui/react-tooltip": "^1.4.1",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2"
   }
 }

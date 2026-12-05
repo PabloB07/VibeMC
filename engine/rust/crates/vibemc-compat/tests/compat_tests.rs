@@ -64,35 +64,57 @@ fn paper_26_3_needs_java_25_and_1_21_11_needs_java_21() {
 }
 
 #[test]
-fn spigot_and_purpur_have_no_verified_java_minimum() {
+fn forks_keep_official_and_inferred_java_minima_separate() {
     let registry = registry();
     let spigot = registry
         .find_release(Platform::Spigot, "1.21.11")
         .expect("spigot 1.21.11");
-    assert_eq!(
-        spigot.java_minimum, None,
-        "Spigot aún sin Java verificado: fail-closed"
-    );
+    assert_eq!(spigot.java_minimum, None);
+    assert_eq!(spigot.java_minimum_inferred, Some(21));
     let purpur = registry
         .find_release(Platform::Purpur, "26.3")
         .expect("purpur 26.3");
-    assert_eq!(
-        purpur.java_minimum, None,
-        "Purpur aún sin Java verificado: fail-closed"
-    );
+    assert_eq!(purpur.java_minimum, None);
+    assert_eq!(purpur.java_minimum_inferred, Some(25));
+    let leaf = registry
+        .find_release(Platform::Leaf, "26.3")
+        .expect("leaf 26.3");
+    assert_eq!(leaf.java_minimum, None);
+    assert_eq!(leaf.java_minimum_inferred, Some(25));
 }
 
 #[test]
-fn spigot_config_is_blocked_until_java_minimum_verified() {
+fn forks_use_inferred_minimum_with_warning_and_still_enforce_java_level() {
+    let registry = registry();
+    for platform in [Platform::Purpur, Platform::Leaf, Platform::Spigot] {
+        let mut config = paper_config();
+        config.platform = platform;
+        config.minecraft_version = "1.21.11".to_owned();
+        let report = check_compatibility(&config, &registry);
+        assert!(report.is_ok(), "{platform:?}: {:?}", report.findings);
+        assert!(report
+            .warnings()
+            .any(|finding| finding.code == "java_minimum_inferred"));
+
+        config.minecraft_version = "26.3".to_owned();
+        config.build.java_version = JavaVersion::Java21;
+        let report = check_compatibility(&config, &registry);
+        assert!(report
+            .errors()
+            .any(|finding| finding.code == "java_version_below_minimum"));
+    }
+}
+
+#[test]
+fn platform_without_even_an_inferred_minimum_remains_blocked() {
     let registry = registry();
     let mut config = paper_config();
     config.platform = Platform::Spigot;
+    config.minecraft_version = "1.8".to_owned();
     let report = check_compatibility(&config, &registry);
-    assert!(
-        report.errors().any(|f| f.code == "java_minimum_unverified"),
-        "Spigot sin Java verificado debe bloquear la generación: {:?}",
-        report.findings
-    );
+    assert!(report
+        .errors()
+        .any(|finding| finding.code == "java_minimum_unverified"));
 }
 
 #[test]
@@ -174,4 +196,19 @@ fn nms_on_paper_is_available_only_when_registry_says_so() {
         "el dev bundle también debe estar disponible en 1.21.4: {:?}",
         report.findings
     );
+}
+
+#[test]
+fn multi_module_nms_requires_a_verified_bundle_for_the_selected_release() {
+    let registry = registry();
+    let mut config = paper_config();
+    config.architecture = Architecture::MultiModuleNms;
+    assert!(check_compatibility(&config, &registry).is_ok());
+
+    config.platform = Platform::Purpur;
+    config.minecraft_version = "1.21.11".to_owned();
+    let report = check_compatibility(&config, &registry);
+    assert!(report
+        .errors()
+        .any(|finding| finding.code == "nms_not_available"));
 }

@@ -1,8 +1,9 @@
 //! Version Compatibility Registry.
 //!
 //! Datos generados desde fuentes oficiales (`generator/compatibility/registry.json`,
-//! ver `scripts/build-registry.py`). Política: si un dato no está verificado, se
-//! trata como NO compatible (fail-closed). El generador jamás inventa versiones.
+//! ver `scripts/build-registry.py`). Si falta un mínimo Java propio de la
+//! plataforma, solo se acepta una inferencia explícita y se reporta una
+//! advertencia; sin mínimo verificado ni inferido, se mantiene fail-closed.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -61,6 +62,8 @@ pub struct PlatformRelease {
     pub java_source: Option<String>,
     #[serde(default)]
     pub java_minimum_inferred: Option<u8>,
+    #[serde(default)]
+    pub java_inference_basis: Option<String>,
     #[serde(default)]
     pub support_end: Option<String>,
     pub support_status: SupportStatus,

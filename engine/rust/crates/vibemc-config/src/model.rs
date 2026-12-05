@@ -68,6 +68,7 @@ pub enum Architecture {
     MultiModule,
     Nms,
     HybridApiNms,
+    MultiModuleNms,
     MultiVersion,
 }
 
@@ -80,8 +81,17 @@ impl Architecture {
             Architecture::MultiModule => "multi_module",
             Architecture::Nms => "nms",
             Architecture::HybridApiNms => "hybrid_api_nms",
+            Architecture::MultiModuleNms => "multi_module_nms",
             Architecture::MultiVersion => "multi_version",
         }
+    }
+
+    pub fn is_multi_module(&self) -> bool {
+        matches!(self, Self::MultiModule | Self::MultiModuleNms)
+    }
+
+    pub fn uses_nms(&self) -> bool {
+        matches!(self, Self::Nms | Self::HybridApiNms | Self::MultiModuleNms)
     }
 }
 

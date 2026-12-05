@@ -162,6 +162,22 @@ fn repositories_must_be_https() {
 }
 
 #[test]
+fn nms_architectures_require_gradle() {
+    let mut config = base_config();
+    config.architecture = Architecture::Nms;
+    config.build.system = BuildSystem::Maven;
+
+    let report = validate_config(&config);
+    assert!(report
+        .errors()
+        .any(|finding| finding.code == "nms_requires_gradle"));
+
+    config.architecture = Architecture::MultiModuleNms;
+    config.build.system = BuildSystem::GradleKotlinDsl;
+    assert!(validate_config(&config).is_ok());
+}
+
+#[test]
 fn json_roundtrip_rejects_unknown_fields() {
     let mut json = serde_json::to_value(base_config()).unwrap();
     json.as_object_mut()

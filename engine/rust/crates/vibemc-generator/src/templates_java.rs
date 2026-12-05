@@ -349,7 +349,7 @@ public final class PlaceholderHook extends PlaceholderExpansion {
             plugin.getLogger().warning("PlaceholderAPI no está instalado; placeholders desactivados.");
             return false;
         }
-        return register();
+        return super.register();
     }
 }
 "#;

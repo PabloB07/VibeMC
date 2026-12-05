@@ -303,15 +303,18 @@ pub fn validate_config(config: &ProjectConfig) -> Report {
     }
 
     // --- arquitecturas con requisitos ---
-    if matches!(
-        config.architecture,
-        Architecture::Nms | Architecture::HybridApiNms
-    ) && config.platform.uses_paper_api()
-    {
+    if config.architecture.uses_nms() && config.platform.uses_paper_api() {
         report.warn(
             "nms_on_api_platform",
             "architecture",
             "NMS requiere versión exacta de servidor: se validará compatibilidad por build",
+        );
+    }
+    if config.architecture.uses_nms() && config.build.system != BuildSystem::GradleKotlinDsl {
+        report.error(
+            "nms_requires_gradle",
+            "build.system",
+            "NMS requiere Gradle Kotlin DSL y Paperweight Userdev; Maven no está soportado",
         );
     }
     if config.architecture == Architecture::MultiVersion && config.libraries.is_empty() {

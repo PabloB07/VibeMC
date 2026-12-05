@@ -64,3 +64,18 @@ test('development builds use existing configuration', () => {
   assert.equal('VIBEMC_MAVEN' in development, false);
   assert.equal('JAVA_HOME' in development, false);
 });
+
+test('installed Windows tools are discovered from the per-user tools directory', () => {
+  const toolDirectory = 'C:\\Users\\VibeMC\\tools';
+  const installed = getToolchainEnvironment({
+    platform: 'win32',
+    isPackaged: false,
+    toolsPath: 'C:\\Users\\VibeMC',
+    env: { PATH: 'C:\\Windows\\System32' },
+    existsSync: (candidate) => candidate.startsWith(toolDirectory),
+  });
+
+  assert.equal(installed.VIBEMC_GRADLE, `${toolDirectory}\\gradle-9.9.3\\bin\\gradle.bat`);
+  assert.equal(installed.VIBEMC_MAVEN, `${toolDirectory}\\apache-maven-3.10.2\\bin\\mvn.cmd`);
+  assert.equal(installed.JAVA_HOME, `${toolDirectory}\\temurin-25.0.5`);
+});

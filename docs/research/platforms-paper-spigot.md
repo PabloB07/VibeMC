@@ -1,5 +1,7 @@
 # Fact sheet: Paper / Spigot plugin platforms
 
+[English](./platforms-paper-spigot.md) | [Español](./platforms-paper-spigot.es.md)
+
 *Compiled 2026-12-02. Every claim below carries the official source URL it was read from, with access date "verified on 2026-12-02". Anything not directly readable from an official page is marked UNVERIFIED.*
 
 ---

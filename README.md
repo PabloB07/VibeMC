@@ -1,5 +1,7 @@
 # VibeMC
 
+[English](./README.md) | [Español](./README.es.md)
+
 VibeMC is a configurable Minecraft plugin generator. This MVP includes a local
 Rust CLI engine and an Electron desktop wizard. It validates project
 configuration and compatibility, generates Java source plus Gradle Kotlin DSL
@@ -109,3 +111,8 @@ npm run test:engine-contract
 npm run lint
 npm run build
 ```
+
+## Documentation
+
+The research notes and their Spanish translations are indexed in
+[docs/README.md](./docs/README.md).

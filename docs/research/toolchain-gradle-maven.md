@@ -1,5 +1,7 @@
 # VibeMC Toolchain Research: Java, Gradle, and Minecraft Plugin Builds
 
+[English](./toolchain-gradle-maven.md) | [Español](./toolchain-gradle-maven.es.md)
+
 All facts below were fetched on **2026-12-02** from the linked official sources and verified as of that date. Anything I could not confirm from a primary source is marked **UNVERIFIED**.
 
 ---

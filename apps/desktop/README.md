@@ -1,5 +1,7 @@
 # VibeMC Desktop
 
+[Español](./README.md) | [English](./README.en.md)
+
 Aplicación Electron + React para configurar, generar y compilar plugins de
 Minecraft localmente. La interfaz usa componentes shadcn/ui con Radix, Tailwind
 CSS y el tema oscuro verde de VibeMC.

@@ -1,5 +1,7 @@
 # VibeMC API
 
+[English](./README.md) | [Español](./README.es.md)
+
 The cloud API is a separate Rust service built with Axum, Tokio, and SQLx. This
 choice follows the repository's framework research: Laravel Rust is real, but
 its first beta is too new to be the production foundation for authentication

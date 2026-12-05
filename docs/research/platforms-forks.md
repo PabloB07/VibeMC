@@ -1,5 +1,7 @@
 # Fact sheet: Paper forks (Folia, Pufferfish, Purpur, Leaf)
 
+[English](./platforms-forks.md) | [Español](./platforms-forks.es.md)
+
 *Compiled 2026-12-02. Every claim carries its source URL and access date "verified on 2026-12-02"; unverifiable items are marked UNVERIFIED.*
 
 ---

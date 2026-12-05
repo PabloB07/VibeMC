@@ -1,5 +1,7 @@
 # Backend Framework Reality Check — VibeMC
 
+[English](./backend-framework-reality.md) | [Español](./backend-framework-reality.es.md)
+
 **Researched 2026-12-02. All versions verified directly against the crates.io and GitHub APIs.**
 
 ## VERDICT
